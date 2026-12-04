@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vaishvik Vaghela – Quality &amp; OPEX Engineer</title>
+<meta name="description" content="Resume of Vaishvik Vaghela, Quality and OPEX Engineer at Gunnebo India with experience in quality control, root cause analysis, Lean and Six Sigma.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef2f1;
+    --sheet: #f9fbfa;
+    --ink: #1b2a2f;
+    --muted: #51656b;
+    --rule: #b9c6c8;
+    --accent: #0f6e7a;
+    --accent-ink: #ffffff;
+    --head: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #11191b;
+      --sheet: #172123;
+      --ink: #e4ecec;
+      --muted: #9fb2b6;
+      --rule: #324145;
+      --accent: #5cc3cf;
+      --accent-ink: #0b1517;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-padding-top: 1rem; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .sheet {
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--sheet);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    min-height: 100vh;
+  }
+
+  /* Header */
+  h1 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.01em;
+    margin: 0 0 1.25rem;
+  }
+  .dim {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    color: var(--accent);
+    font-family: var(--head);
+    font-weight: 600;
+    font-size: 1.15rem;
+    margin-bottom: 1.5rem;
+  }
+  .dim i { flex: 1; height: 1px; background: currentColor; position: relative; min-width: 1.5rem; }
+  .dim i::before {
+    content: "";
+    position: absolute;
+    top: -7px;
+    height: 15px;
+    width: 1px;
+    background: currentColor;
+  }
+  .dim i:first-child::before { left: 0; }
+  .dim i:last-child::before { right: 0; }
+  .dim span { flex: 0 1 auto; text-align: center; }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+  }
+  .print-btn {
+    font: inherit;
+    font-family: var(--head);
+    font-weight: 600;
+    background: var(--accent);
+    color: var(--accent-ink);
+    border: 0;
+    border-radius: 3px;
+    padding: 0.45rem 1rem;
+    cursor: pointer;
+  }
+  .print-btn:hover { filter: brightness(1.1); }
+
+  /* Sections */
+  section { margin-top: 3rem; }
+  h2 {
+    font-family: var(--head);
+    font-weight: 700;
+    font-size: 1.6rem;
+    margin: 0 0 1.25rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--ink);
+  }
+  h3 {
+    font-family: var(--head);
+    font-weight: 600;
+    font-size: 1.3rem;
+    line-height: 1.25;
+    margin: 0;
+  }
+  p { margin: 0 0 1rem; max-width: 68ch; }
+
+  /* Experience entries */
+  .entry {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .entry:first-of-type { border-top: 0; padding-top: 0; }
+  .when { color: var(--muted); font-family: var(--head); font-weight: 500; font-size: 1.05rem; }
+  .where { color: var(--muted); margin: 0.1rem 0 0.75rem; font-style: italic; }
+  .entry ul { margin: 0; padding-left: 1.2rem; max-width: 68ch; }
+  .entry li { margin-bottom: 0.4rem; }
+  .entry li::marker { color: var(--accent); }
+
+  /* Project */
+  .project p { margin-bottom: 0.75rem; }
+
+  /* Skills */
+  dl { margin: 0; }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 11rem 1fr;
+    gap: 0.25rem 2rem;
+    padding: 0.9rem 0;
+    border-top: 1px solid var(--rule);
+  }
+  .skill-row:first-child { border-top: 0; padding-top: 0; }
+  dt { font-family: var(--head); font-weight: 600; font-size: 1.1rem; }
+  dd { margin: 0; max-width: 68ch; }
+
+  footer {
+    margin-top: 3.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  @media (max-width: 640px) {
+    .entry, .skill-row { grid-template-columns: 1fr; }
+    .entry { padding: 1.25rem 0; }
+  }
+
+  @media print {
+    :root { --paper: #fff; --sheet: #fff; --ink: #000; --muted: #333; --rule: #999; --accent: #000; }
+    body { font-size: 10.5pt; line-height: 1.45; }
+    .sheet { padding: 0; max-width: none; min-height: 0; }
+    .print-btn { display: none; }
+    section { margin-top: 1.5rem; break-inside: auto; }
+    .entry { break-inside: avoid; padding: 0.8rem 0; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<main class="sheet">
+
+  <header>
+    <h1>Vaishvik Vaghela</h1>
+    <div class="dim" role="presentation"><i></i><span>Quality &amp; OPEX Engineer</span><i></i></div>
+    <ul class="contact">
+      <li>Vadodara, Gujarat, India</li>
+      <li><a href="mailto:vaishvik2498@gmail.com">vaishvik2498@gmail.com</a></li>
+      <li><button class="print-btn" type="button" onclick="window.print()">Save as PDF</button></li>
+    </ul>
+  </header>
+
+  <section aria-labelledby="summary">
+    <h2 id="summary">Summary</h2>
+    <p>Quality control professional with a strong background in documentation, reporting, and compliance standards. I work methodically and understand manufacturing and production operations in depth.</p>
+    <p>I also have management experience: leading teams, putting protocols in place, and coordinating operations in fast-paced environments. I focus on continuous improvement.</p>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+
+    <article class="entry">
+      <div class="when">May 2025 – Present</div>
+      <div>
+        <h3>Engineer, Quality &amp; OPEX Department</h3>
+        <p class="where">Gunnebo India Pvt. Ltd., Halol, Gujarat</p>
+        <ul>
+          <li>Carry out in-process and final inspections to keep products compliant with company and customer standards.</li>
+          <li>Support Operational Excellence (OPEX) projects by finding improvement areas with Lean and Six Sigma methods.</li>
+          <li>Take part in root cause analysis and corrective actions for internal and customer-reported issues.</li>
+          <li>Prepare inspection reports and quality documentation, and contribute to audits and CAPA implementation.</li>
+          <li>Work with cross-functional teams to streamline quality workflows and improve productivity.</li>
+          <li>Analyse quality KPIs and report on them to support continuous improvement.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Dec 2022 – Sep 2024</div>
+      <div>
+        <h3>Manager</h3>
+        <p class="where">MLSE, Toronto, Ontario</p>
+        <ul>
+          <li>Led and motivated a diverse team, improving engagement, productivity, and attendance through coaching and feedback.</li>
+          <li>Put operational and security protocols in place for safe, efficient event delivery.</li>
+          <li>Handled recruitment, training, and performance management for frontline and security staff.</li>
+          <li>Coordinated logistics, emergency response, and crowd control at high-capacity events.</li>
+          <li>Analysed incident and performance reports to support continuous improvement.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Aug 2022 – Nov 2022</div>
+      <div>
+        <h3>Quality Inspector</h3>
+        <p class="where">Trigo Quality Group, Guelph, Ontario</p>
+        <ul>
+          <li>Inspected manufactured components visually and dimensionally with calipers, micrometers, and gauges, to specification and ISO standards.</li>
+          <li>Worked with production teams to review work instructions and resolve non-conformities.</li>
+          <li>Helped reduce defects by improving inspection protocols and identifying root causes.</li>
+          <li>Checked inbound and outbound shipments to prevent customer returns.</li>
+          <li>Kept inspection records and supported CAPA implementation.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">Jun 2019</div>
+      <div>
+        <h3>Industrial Engineering Intern</h3>
+        <p class="where">L&amp;T, Gujarat, India</p>
+        <ul>
+          <li>Identified production bottlenecks and supported improvement projects to raise efficiency.</li>
+          <li>Ran time and motion studies to reduce waste and improve workflow on assembly lines.</li>
+          <li>Analysed workstation layouts and material flow to support process optimisation.</li>
+          <li>Gained exposure to production planning, preventive maintenance, and quality control.</li>
+          <li>Wrote a project report on the efficiency and waste-reduction improvements.</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="entry">
+      <div class="when">May 2018</div>
+      <div>
+        <h3>Quality Control Engineering Intern</h3>
+        <p class="where">Shivani Plastics, Gujarat, India</p>
+        <ul>
+          <li>Designed and implemented quality control procedures across production stages.</li>
+          <li>Streamlined inspection processes, improving efficiency and cutting material waste.</li>
+          <li>Developed custom testing protocols so products met industry standards and customer specifications.</li>
+          <li>Worked with cross-functional teams to find root causes of defects and supported corrective actions.</li>
+          <li>Observed twin screw extrusion machines used to make plastic patterns, and learned about plastic flow behaviour and processing parameters.</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="project">
+    <h2 id="project">Project</h2>
+    <article class="entry project">
+      <div class="when">Jul 2019 – Apr 2020</div>
+      <div>
+        <h3>Microfluidic device made by 3D printing, for colour mixing</h3>
+        <p class="where">University project, Charusat University</p>
+        <p>Led the project to a 90% fabrication success rate for microfluidic device prototypes, using SOLIDWORKS and a quality management system to manage design iterations.</p>
+        <p>Chose FDM 3D printing to cut production cost by 80% compared with alternatives, and ran tests and analyses with close quality control. The devices reached an average dimensional accuracy of 98%, which suits precise fluid control.</p>
+      </div>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <dl>
+      <div class="skill-row">
+        <dt>Quality management</dt>
+        <dd>Six Sigma, TQM, quality control, PPAP submission, root cause analysis, Gauge R&amp;R, quality management systems, ISO standards, CAPA, 5S, 5 Whys, cost of quality, kaizen, process flow charts, work measurement, visual inspection, product inspection, data analysis, forecasting and scheduling, communication planning</dd>
+      </div>
+      <div class="skill-row">
+        <dt>Technical</dt>
+        <dd>Injection molding, CNC, P&amp;ID drawings, CAD, calibration, geometric dimensioning and tolerancing</dd>
+      </div>
+      <div class="skill-row">
+        <dt>Software</dt>
+        <dd>MS Office Suite, Minitab, AutoCAD, SOLIDWORKS</dd>
+      </div>
+      <div class="skill-row">
+        <dt>General</dt>
+        <dd>Team leadership, staff training and development, decision-making, complex problem-solving, critical thinking, time management, communication, active listening, customer and client relations, documentation, data entry</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section aria-labelledby="education">
+    <h2 id="education">Education</h2>
+    <article class="entry">
+      <div class="when">May 2022 – Dec 2022</div>
+      <div>
+        <h3>Post Graduation in Quality Assurance Manufacturing and Management</h3>
+        <p class="where">Conestoga College</p>
+      </div>
+    </article>
+    <article class="entry">
+      <div class="when">Jul 2016 – May 2022</div>
+      <div>
+        <h3>Bachelor of Technology in Mechanical Engineering</h3>
+        <p class="where">Charusat University</p>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <p>Get in touch at <a href="mailto:vaishvik2498@gmail.com">vaishvik2498@gmail.com</a>.</p>
+  </footer>
+
+</main>
+</body>
+</html>

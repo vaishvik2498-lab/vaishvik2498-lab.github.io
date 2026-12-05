@@ -4,610 +4,851 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Vaishvik Vaghela – Quality &amp; OPEX Engineer</title>
-<meta name="description" content="Resume of Vaishvik Vaghela, Quality and OPEX Engineer at Gunnebo India. Tap an app to explore experience, projects, skills and education.">
-<meta name="theme-color" content="#0c3038">
+<meta name="description" content="Portfolio and resume of Vaishvik Vaghela, Quality and OPEX Engineer at Gunnebo India. Explore experience, projects, skills and contact details.">
+<meta name="theme-color" content="#2f6a68">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%90%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Instrument+Serif&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
 <style>
   :root {
-    --wall1: #0c3038;
-    --wall2: #1d7480;
-    --sheet: #eef2f2;
-    --card: #ffffff;
-    --ink: #0f1d21;
-    --muted: #5b6c71;
-    --rule: #d3dcde;
-    --accent: #0f6e7a;
-    --chip: #e3eef0;
-    --stage: #dce4e5;
-    --top: 54px;
-    --body: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-    --head: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+    --win: rgba(251, 251, 252, 0.95);
+    --side: rgba(237, 240, 243, 0.92);
+    --ink: #1c2a2f;
+    --muted: #62747b;
+    --line: rgba(0, 0, 0, 0.1);
+    --accent: #2f76d2;
+    --chip: rgba(0, 0, 0, 0.06);
+    --pill: #ffffff;
+    --ui: "Barlow", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+    --script: "Mrs Saint Delafield", "Segoe Script", cursive;
+    --bar-h: 36px;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --sheet: #0e1517;
-      --card: #172124;
-      --ink: #e6eeee;
-      --muted: #9db0b4;
-      --rule: #2a3a3e;
-      --accent: #5cc3cf;
-      --chip: #21343a;
-      --stage: #070b0c;
+      --win: rgba(33, 39, 42, 0.95);
+      --side: rgba(27, 32, 35, 0.94);
+      --ink: #eef3f3;
+      --muted: #a2b3b7;
+      --line: rgba(255, 255, 255, 0.12);
+      --accent: #4f95ee;
+      --chip: rgba(255, 255, 255, 0.1);
+      --pill: #2d3538;
     }
   }
 
   * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  html, body { height: 100%; margin: 0; }
   body {
-    margin: 0;
-    background: var(--stage);
-    color: var(--ink);
-    font-family: var(--body);
-    font-size: 16px;
-    line-height: 1.5;
+    overflow: hidden; background: #2f6a68; color: #fff;
+    font-family: var(--ui); font-size: 16px; line-height: 1.5;
     -webkit-text-size-adjust: 100%;
   }
+  button { font: inherit; color: inherit; cursor: pointer; }
   a { color: inherit; }
-  a:focus-visible, button:focus-visible {
-    outline: 3px solid #fff;
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px var(--accent);
-  }
-  .app a:focus-visible, .app button:focus-visible { outline-color: var(--accent); box-shadow: none; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; box-shadow: 0 0 0 5px #1a73c9; border-radius: 6px; }
+  .win :focus-visible { outline-color: var(--accent); box-shadow: none; }
+  [hidden] { display: none !important; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Stage and phone */
-  .stage {
-    min-height: 100%;
-    display: grid;
-    place-items: center;
-    align-content: center;
-    gap: 14px;
-    padding: 24px;
+  /* Wallpaper */
+  .wallpaper {
+    position: fixed; inset: 0; overflow: hidden;
+    background: linear-gradient(160deg, #2c6664, #38788a 55%, #4683a6);
   }
-  .phone {
-    position: relative;
-    width: 390px;
-    height: min(844px, calc(100dvh - 80px));
-    min-height: 560px;
-    border: 11px solid #0a0e0f;
-    border-radius: 56px;
-    box-shadow: 0 0 0 2px #2a3538, 0 30px 80px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
-    background: #000;
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(70px); opacity: 0.8;
+    translate: calc(var(--px, 0) * var(--k, 20) * 1px) calc(var(--py, 0) * var(--k, 20) * 1px);
+    animation: drift 26s ease-in-out infinite alternate;
   }
-  .hint { margin: 0; color: var(--muted); font-size: 0.9rem; }
-  .island {
-    position: absolute; top: 11px; left: 50%; transform: translateX(-50%);
-    width: 112px; height: 32px; border-radius: 20px; background: #000; z-index: 7;
-  }
-  .statusbar {
-    position: absolute; top: 14px; left: 0; right: 0; z-index: 6;
-    display: flex; justify-content: space-between; align-items: center;
-    padding: 0 30px 0 36px;
-    color: #fff; font-weight: 600; font-size: 15px;
-    pointer-events: none;
-    transition: color 0.3s;
-  }
-  .phone.in-app .statusbar { color: var(--ink); }
-  .sb-right { display: flex; gap: 6px; align-items: center; }
-  .sb-right svg { display: block; fill: currentColor; }
-  .home-indicator {
-    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-    width: 134px; height: 5px; border-radius: 3px; background: #fff; opacity: 0.9;
-    z-index: 7; pointer-events: none; transition: background 0.3s;
-  }
-  .phone.in-app .home-indicator { background: var(--ink); }
-
-  .screen {
-    position: relative; height: 100%; overflow: hidden;
-    background:
-      radial-gradient(circle at 18% 12%, rgba(120, 220, 230, 0.35), transparent 45%),
-      radial-gradient(circle at 85% 70%, rgba(10, 40, 50, 0.55), transparent 50%),
-      linear-gradient(165deg, var(--wall2), var(--wall1));
+  .b1 { --k: 24; width: 62vmax; height: 62vmax; left: -14vmax; top: -18vmax; background: #a6d9b8; }
+  .b2 { --k: -18; width: 56vmax; height: 56vmax; right: -16vmax; bottom: -22vmax; background: #8dc3ea; animation-duration: 31s; animation-delay: -8s; }
+  .b3 { --k: 30; width: 34vmax; height: 34vmax; left: 38%; top: 34%; background: #d7e8a6; opacity: 0.55; animation-duration: 22s; animation-delay: -4s; }
+  .b4 { --k: -26; width: 40vmax; height: 40vmax; left: 8%; bottom: -20vmax; background: #4aa397; animation-duration: 28s; animation-delay: -12s; }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(7vw, 5vh) scale(1.16); }
   }
 
-  /* Home screen */
-  .home {
-    position: absolute; inset: 0; z-index: 1;
-    display: flex; flex-direction: column;
-    padding: calc(var(--top) + 12px) 18px 0;
-    color: #fff;
+  /* Menu bar */
+  .menubar {
+    position: fixed; top: 0; left: 0; right: 0; height: var(--bar-h); z-index: 9500;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 14px; padding-top: env(safe-area-inset-top, 0px);
+    background: rgba(8, 28, 32, 0.34);
+    -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.93rem; font-weight: 500;
   }
+  .mb-left { display: flex; align-items: center; gap: 4px; }
+  .mb-left button {
+    background: none; border: 0; padding: 4px 10px; border-radius: 6px; font-weight: 500;
+  }
+  .mb-left button:hover { background: rgba(255, 255, 255, 0.16); }
+  .mb-brand { font-weight: 700 !important; }
+  .mb-left button, #clock { white-space: nowrap; }
+  #clock { font-variant-numeric: tabular-nums; }
+
+  /* Desktop widgets */
+  .desktop { position: fixed; inset: var(--bar-h) 0 0 0; }
   .widget {
-    background: rgba(255, 255, 255, 0.18);
-    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 26px;
-    padding: 18px;
-    margin-bottom: 26px;
+    background: rgba(8, 30, 34, 0.38);
+    -webkit-backdrop-filter: blur(22px) saturate(1.25); backdrop-filter: blur(22px) saturate(1.25);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    border-radius: 26px; color: #fff;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
   }
-  .widget-top { display: flex; align-items: center; gap: 14px; }
+  .profile { position: absolute; top: 20px; left: 20px; width: 330px; padding: 18px; animation: rise 0.8s 0.1s both cubic-bezier(0.2, 0.8, 0.2, 1); }
+  .p-head { display: flex; align-items: center; gap: 14px; padding-bottom: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
   .avatar {
-    flex: none; width: 58px; height: 58px; border-radius: 50%;
-    display: grid; place-items: center;
-    background: #fff; color: var(--wall1);
-    font-family: var(--head); font-weight: 700; font-size: 1.5rem;
+    flex: none; width: 52px; height: 52px; border-radius: 50%; overflow: hidden;
+    display: grid; place-items: center; background: #e8f3f1; color: #17484b;
+    font-weight: 700; font-size: 1.1rem;
   }
-  h1 {
-    margin: 0; font-family: var(--head); font-weight: 700;
-    font-size: 1.75rem; line-height: 1.05;
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .p-name { margin: 0; font-weight: 700; font-size: 1.15rem; line-height: 1.2; }
+  .p-role { margin: 2px 0 0; font-size: 0.95rem; opacity: 0.88; }
+  .rows { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .row {
+    --bar: #5aa7e6;
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left;
+    background: rgba(255, 255, 255, 0.12); border: 0; border-radius: 12px;
+    padding: 9px 12px 9px 14px; position: relative; overflow: hidden;
+    transition: background 0.2s, transform 0.2s;
   }
-  .role { margin: 3px 0 0; font-weight: 500; opacity: 0.95; }
-  .widget-meta {
-    margin: 14px 0 0; padding-top: 12px;
-    border-top: 1px solid rgba(255, 255, 255, 0.28);
-    font-size: 0.95rem; line-height: 1.4;
-  }
-  .widget-meta span { display: block; opacity: 0.9; }
+  .row::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 4px; border-radius: 2px; background: var(--bar); }
+  .row:hover { background: rgba(255, 255, 255, 0.22); transform: translateX(3px); }
+  .row b { display: block; font-size: 0.98rem; line-height: 1.2; }
+  .row small { display: block; font-size: 0.82rem; opacity: 0.85; }
+  .row time { font-size: 0.85rem; opacity: 0.85; }
 
-  .grid {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 6px;
-    justify-items: center;
+  .hero {
+    position: absolute; left: 54%; top: 66%; width: min(48vw, 760px);
+    transform: translate(-50%, -50%); pointer-events: none;
   }
-  .icon {
-    display: grid; justify-items: center; gap: 6px;
-    text-decoration: none; color: #fff; font-size: 0.74rem; font-weight: 500;
-    -webkit-tap-highlight-color: transparent;
-  }
-  .tile {
-    width: 60px; height: 60px; border-radius: 16px;
-    display: grid; place-items: center;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-    transition: transform 0.15s;
-  }
-  .icon:active .tile { transform: scale(0.92); }
-  .tile svg {
-    width: 30px; height: 30px; fill: none; stroke: #fff;
-    stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
-  }
-  .t-exp { background: linear-gradient(160deg, #1792a0, #0b5560); }
-  .t-proj { background: linear-gradient(160deg, #f0a03c, #d36f1a); }
-  .t-skill { background: linear-gradient(160deg, #5088e8, #2c55b8); }
-  .t-edu { background: linear-gradient(160deg, #9a6bd6, #6a3fa3); }
-  .t-notes { background: linear-gradient(160deg, #f6d65c, #e2b020); }
-  .t-notes svg { stroke: #5a4300; }
-  .t-mail { background: linear-gradient(160deg, #4fb0f5, #1f78d6); }
-  .t-code { background: linear-gradient(160deg, #3a4a50, #172125); }
-  .t-file { background: linear-gradient(160deg, #56c27a, #2a8f50); }
+  .hero svg { display: block; width: 100%; height: auto; overflow: visible; animation: write 3s 0.4s both cubic-bezier(0.4, 0, 0.2, 1), floaty 7s 3.4s ease-in-out infinite alternate; filter: drop-shadow(0 1px 3px rgba(0, 40, 50, 0.55)); }
+  .hero text { font-family: var(--script); fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 0.1 5; }
+  @keyframes write { from { clip-path: inset(-30% 100% -30% -10%); } to { clip-path: inset(-30% -10% -30% -10%); } }
+  @keyframes floaty { from { transform: translateY(0); } to { transform: translateY(-9px); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
 
+  .photos {
+    position: absolute; top: 20px; right: 20px; width: 290px; height: 180px; padding: 0;
+    overflow: hidden; border: 0; text-align: left; cursor: pointer;
+    animation: rise 0.8s 0.25s both cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .slides, .slides img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .slides img { object-fit: cover; opacity: 0; transition: opacity 1.2s ease; }
+  .slides img.on { opacity: 1; }
+  .photos::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent 55%); }
+  .cap { position: absolute; left: 14px; bottom: 11px; z-index: 2; color: #fff; }
+  .cap b { display: block; line-height: 1.2; }
+  .cap span { font-size: 0.85rem; opacity: 0.9; }
+
+  /* Dock */
   .dock {
-    margin: auto 0 22px;
-    padding: 14px 10px;
-    display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center;
-    background: rgba(255, 255, 255, 0.2);
-    -webkit-backdrop-filter: blur(22px); backdrop-filter: blur(22px);
-    border-radius: 34px;
+    position: fixed; left: 50%; bottom: 12px; transform: translateX(-50%); z-index: 9000;
+    display: flex; align-items: flex-end; gap: 9px; padding: 9px 11px;
+    background: rgba(255, 255, 255, 0.24);
+    -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+    border: 1px solid rgba(255, 255, 255, 0.4); border-radius: 24px;
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.22);
+    animation: dockin 0.8s 0.5s both cubic-bezier(0.2, 0.8, 0.2, 1);
   }
-  .dock .icon span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  @keyframes dockin { from { opacity: 0; transform: translate(-50%, 40px); } to { opacity: 1; transform: translateX(-50%); } }
+  .sep { width: 1px; align-self: stretch; margin: 4px 2px; background: rgba(255, 255, 255, 0.45); }
+  .dock-item {
+    --s: 1;
+    position: relative; width: 56px; height: 56px; padding: 0; border: 0; background: none; border-radius: 13px;
+    transform: translateY(calc((1 - var(--s)) * 16px)) scale(var(--s)); transform-origin: bottom center;
+    transition: transform 0.14s ease-out;
+  }
+  .dock-item svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.28)); }
+  .dock-item.on::before {
+    content: ""; position: absolute; left: 50%; bottom: -7px; width: 5px; height: 5px; margin-left: -2.5px;
+    border-radius: 50%; background: rgba(255, 255, 255, 0.95);
+  }
+  .dock-item::after {
+    content: attr(data-label); position: absolute; left: 50%; bottom: calc(100% + 12px);
+    transform: translateX(-50%) scale(0.9); opacity: 0; pointer-events: none; white-space: nowrap;
+    background: rgba(20, 30, 34, 0.9); color: #fff; font-size: 0.85rem; font-weight: 500;
+    padding: 4px 10px; border-radius: 8px; transition: opacity 0.15s, transform 0.15s;
+  }
+  .dock-item:hover::after, .dock-item:focus-visible::after { opacity: 1; transform: translateX(-50%) scale(1); }
+  .dock-item.bounce { animation: bounce 0.6s ease-out; }
+  @keyframes bounce { 0%, 100% { translate: 0 0; } 30% { translate: 0 -22px; } 55% { translate: 0 0; } 75% { translate: 0 -9px; } }
 
-  /* App screens */
-  .app {
-    position: absolute; inset: 0; z-index: 3;
-    display: flex; flex-direction: column;
-    background: var(--sheet); color: var(--ink);
-    opacity: 0; visibility: hidden;
-    transform: translateY(28px) scale(0.96);
-    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.25s, visibility 0s 0.35s;
+  /* Windows */
+  .win {
+    position: fixed; z-index: 20; display: flex; flex-direction: column;
+    width: min(880px, calc(100vw - 40px)); height: min(580px, calc(100vh - 172px));
+    background: var(--win); color: var(--ink);
+    -webkit-backdrop-filter: blur(30px) saturate(1.4); backdrop-filter: blur(30px) saturate(1.4);
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.38), 0 0 0 0.5px rgba(0, 0, 0, 0.3);
+    opacity: 0; visibility: hidden; transform: scale(0.82) translateY(24px);
+    transition: transform 0.32s cubic-bezier(0.2, 0.9, 0.25, 1), opacity 0.22s, visibility 0s 0.32s;
   }
-  .app.open {
-    opacity: 1; visibility: visible; transform: none;
-    transition-delay: 0s;
-  }
-  .appbar {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-    padding: var(--top) 14px 6px;
-    background: var(--sheet); border-bottom: 1px solid var(--rule);
-  }
-  .appbar h2 { margin: 0; font-family: var(--head); font-weight: 600; font-size: 1.15rem; }
-  .back {
-    justify-self: start; display: inline-flex; align-items: center; gap: 2px;
-    min-height: 44px; padding: 0 6px 0 0;
-    color: var(--accent); text-decoration: none; font-weight: 500;
-  }
-  .back svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  .app-body {
-    flex: 1; overflow-y: auto; overscroll-behavior: contain;
-    padding: 18px 16px calc(40px + env(safe-area-inset-bottom, 0px));
-  }
-  .lead { margin: 0 0 16px; color: var(--muted); }
+  .win.open { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .win:focus { outline: none; }
+  #win-about { width: min(720px, calc(100vw - 40px)); height: min(500px, calc(100vh - 172px)); }
+  #win-contact { width: min(440px, calc(100vw - 40px)); height: min(430px, calc(100vh - 172px)); }
+  #win-skills { width: min(700px, calc(100vw - 40px)); height: min(470px, calc(100vh - 172px)); }
+  #win-photos { width: min(760px, calc(100vw - 40px)); height: min(520px, calc(100vh - 172px)); }
+  .win.max { left: 0 !important; top: var(--bar-h) !important; width: 100vw !important; height: calc(100vh - var(--bar-h)) !important; border-radius: 0; }
 
-  .card {
-    background: var(--card); border-radius: 16px; padding: 16px; margin-bottom: 14px;
-  }
-  .card h3 { margin: 0; font-family: var(--head); font-weight: 600; font-size: 1.2rem; line-height: 1.2; }
-  .sub { margin: 2px 0 0; color: var(--accent); font-weight: 500; }
-  .date { margin: 0 0 10px; color: var(--muted); font-size: 0.92rem; }
-  .card ul { margin: 10px 0 0; padding-left: 1.1rem; }
-  .card li { margin-bottom: 6px; }
-  .card li::marker { color: var(--accent); }
-  .card p { margin: 10px 0 0; }
-  .card p:first-child { margin-top: 0; }
+  .titlebar { flex: none; display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 14px; cursor: grab; user-select: none; touch-action: none; }
+  .titlebar:active { cursor: grabbing; }
+  .lights { display: flex; gap: 8px; }
+  .l { width: 13px; height: 13px; padding: 0; border: 0; border-radius: 50%; }
+  .l.close { background: #ff5f57; } .l.min { background: #febc2e; } .l.max { background: #28c840; }
+  .l:hover { filter: brightness(0.88); }
+  .wtitle { font-size: 0.92rem; font-weight: 600; color: var(--muted); }
+  .win-body { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+  .scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-  .chips li {
-    margin: 0; padding: 5px 12px; border-radius: 999px;
-    background: var(--chip); font-size: 0.92rem;
+  /* Work window (browser style) */
+  .toolbar { flex: none; display: flex; align-items: center; gap: 10px; padding: 0 14px 10px; }
+  .pill {
+    background: var(--pill); border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 14px; font-size: 0.9rem; font-weight: 500; color: var(--ink);
+  }
+  .seg { display: flex; background: var(--chip); border-radius: 999px; padding: 3px; }
+  .seg button { background: none; border: 0; border-radius: 999px; padding: 3px 14px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+  .seg button[aria-selected="true"] { background: var(--pill); color: var(--ink); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18); }
+  .urlpill { flex: 1; min-width: 0; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); cursor: default; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px 18px; padding: 8px 20px 26px; }
+  .wcard { background: none; border: 0; padding: 0; text-align: left; color: var(--ink); }
+  .art {
+    position: relative; display: block; aspect-ratio: 16 / 10; border-radius: 14px; overflow: hidden;
+    background: linear-gradient(135deg, var(--c1), var(--c2)); color: #fff;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.16);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s;
+  }
+  .wcard:hover .art, .wcard:focus-visible .art { transform: translateY(-4px) scale(1.012); box-shadow: 0 16px 34px rgba(0, 0, 0, 0.26); }
+  .art::before {
+    content: ""; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+    background-size: 26px 26px;
+  }
+  .art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0, 0, 0, 0.35), transparent 60%); }
+  .tag {
+    position: absolute; z-index: 2; top: 12px; left: 12px; padding: 2px 11px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.92); color: #1c2a2f; font-size: 0.78rem; font-weight: 500;
+  }
+  .big { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 30px; font-family: var(--serif); font-size: clamp(1.7rem, 4.2vw, 2.3rem); line-height: 1; text-shadow: 0 1px 12px rgba(0, 0, 0, 0.3); }
+  .small { position: absolute; z-index: 2; left: 18px; right: 18px; bottom: 11px; font-size: 0.88rem; opacity: 0.95; }
+  .wcard .cap2 { display: block; margin-top: 8px; color: var(--muted); font-size: 0.88rem; line-height: 1.35; }
+
+  .detail { padding: 6px 26px 34px; max-width: 760px; }
+  .detail h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: 2.5rem; line-height: 1.05; }
+  .orgline { margin: 4px 0 18px; color: var(--accent); font-weight: 600; font-size: 1.1rem; }
+  .meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px 22px; margin: 0 0 22px; padding: 14px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .meta dt { color: var(--muted); font-size: 0.82rem; }
+  .meta dd { margin: 1px 0 0; font-weight: 600; line-height: 1.3; }
+  .detail h3 { margin: 22px 0 10px; font-size: 1rem; font-weight: 700; }
+  .hl { margin: 0; padding: 0; list-style: none; }
+  .hl li { margin-bottom: 10px; padding-left: 14px; border-left: 4px solid var(--accent); font-size: 1.05rem; }
+  .plain { margin: 0; padding-left: 1.1rem; }
+  .plain li { margin-bottom: 6px; }
+  .more { display: flex; flex-wrap: wrap; gap: 8px; }
+  .more button { background: var(--chip); border: 0; border-radius: 999px; padding: 5px 14px; font-size: 0.92rem; }
+  .more button:hover { background: var(--accent); color: #fff; }
+
+  /* Two-pane windows (Notes, Settings) */
+  .split { flex: 1; min-height: 0; display: flex; border-top: 1px solid var(--line); }
+  .side { flex: none; width: 210px; background: var(--side); border-right: 1px solid var(--line); padding: 12px 10px; overflow-y: auto; }
+  .side h4 { margin: 2px 8px 8px; font-size: 0.78rem; font-weight: 600; color: var(--muted); }
+  .item { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 7px 10px; margin-bottom: 3px; font-size: 0.93rem; line-height: 1.3; }
+  .item small { display: block; color: var(--muted); font-size: 0.8rem; }
+  .item:hover { background: var(--chip); }
+  .item[aria-current="true"] { background: var(--accent); color: #fff; }
+  .item[aria-current="true"] small { color: rgba(255, 255, 255, 0.85); }
+  .main { flex: 1; min-width: 0; overflow-y: auto; padding: 18px 24px 28px; }
+  .nhead { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+  .nhead .avatar { width: 58px; height: 58px; }
+  .nhead b { display: block; font-size: 1.3rem; line-height: 1.2; }
+  .nhead span { color: var(--muted); }
+  .main h3 { margin: 18px 0 6px; font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+  .hist { display: flex; justify-content: space-between; gap: 14px; width: 100%; text-align: left; background: none; border: 0; padding: 4px 6px; margin: 0 -6px; border-radius: 6px; font-size: 0.95rem; }
+  .hist:hover { background: var(--chip); }
+  .hist time { flex: none; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .chips li { padding: 4px 12px; border-radius: 999px; background: var(--chip); font-size: 0.92rem; }
+  .main p { margin: 0 0 12px; max-width: 60ch; }
+
+  /* Messages */
+  .chat { flex: 1; overflow-y: auto; padding: 4px 18px 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+  .chat-head { text-align: center; padding: 0 0 8px; }
+  .chat-head .avatar { margin: 0 auto 4px; }
+  .chat-head b { font-size: 0.9rem; }
+  .bubble { background: var(--chip); border-radius: 20px; padding: 9px 16px; max-width: 92%; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+  .bubble small { display: block; color: var(--muted); font-size: 0.78rem; line-height: 1.2; }
+  .bubble span { font-weight: 500; overflow-wrap: anywhere; }
+  .copy { flex: none; background: var(--pill); border: 1px solid var(--line); border-radius: 8px; padding: 3px 11px; font-size: 0.85rem; color: var(--ink); }
+  .compose { align-self: stretch; margin-top: auto; display: block; text-align: center; text-decoration: none; background: var(--accent); color: #fff; border-radius: 999px; padding: 10px; font-weight: 600; }
+  .compose:hover { filter: brightness(1.1); }
+
+  /* Photos app */
+  .pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 6px 14px 20px; }
+  .pgrid a { display: block; aspect-ratio: 1; overflow: hidden; border-radius: 8px; }
+  .pgrid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
+  .pgrid a:hover img { transform: scale(1.06); }
+
+  .print-resume { display: none; }
+
+  /* Narrow screens */
+  @media (max-width: 1100px) {
+    .hero { left: 50%; top: 70%; width: min(60vw, 700px); }
+  }
+  @media (max-width: 760px) {
+    body { overflow: hidden; }
+    .mb-left button:not(.mb-brand) { display: none; }
+    .desktop { overflow-y: auto; padding: 14px 14px 110px; display: flex; flex-direction: column; gap: 16px; }
+    .profile, .photos, .hero { position: static; width: auto; transform: none; }
+    .hero { margin: 8px 0; }
+    .photos { height: 190px; flex: none; }
+    .profile { flex: none; }
+    .dock { gap: 6px; padding: 8px; bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+    .dock-item { width: 46px; height: 46px; }
+    .dock-item::after { display: none; }
+    .win, #win-about, #win-contact, #win-skills, #win-photos {
+      left: 0 !important; top: var(--bar-h) !important; width: 100vw !important;
+      height: calc(100dvh - var(--bar-h)) !important; border-radius: 16px 16px 0 0;
+    }
+    .l.max { display: none; }
+    .urlpill { display: none; }
+    .scroll, .main, .chat { padding-bottom: 110px; }
+    .scroll .grid, .scroll .pgrid { padding-bottom: 110px; }
+    .titlebar { cursor: default; }
+    .grid { grid-template-columns: 1fr; }
+    .split { flex-direction: column; }
+    .side { width: auto; max-height: 130px; border-right: 0; border-bottom: 1px solid var(--line); }
+    .detail h2 { font-size: 2rem; }
   }
 
-  .rows { margin: 0; }
-  .row { display: grid; gap: 1px; padding: 12px 0; border-top: 1px solid var(--rule); }
-  .row:first-child { border-top: 0; padding-top: 0; }
-  .row:last-child { padding-bottom: 0; }
-  .row dt { color: var(--muted); font-size: 0.88rem; }
-  .row dd { margin: 0; font-weight: 500; }
-  .row a { color: var(--accent); }
-
-  .btn {
-    display: block; width: 100%; margin-top: 14px; padding: 14px;
-    border: 0; border-radius: 14px; cursor: pointer;
-    background: var(--accent); color: #fff;
-    font: 600 1rem var(--body); text-align: center; text-decoration: none;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) .btn { color: #07181b; }
-  }
-
-  .print-head { display: none; }
-
-  /* Real phones: fill the screen, drop the fake frame */
-  @media (max-width: 520px) {
-    :root { --top: calc(env(safe-area-inset-top, 0px) + 14px); }
-    .stage { display: block; padding: 0; }
-    .phone { width: 100%; height: 100dvh; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
-    .island, .statusbar, .home-indicator, .hint { display: none; }
-    .home { padding-bottom: env(safe-area-inset-bottom, 0px); }
-    .dock { margin-bottom: 14px; }
-  }
-  @media (max-height: 700px) and (min-width: 521px) {
-    .phone { min-height: 520px; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    .app, .tile, .statusbar, .home-indicator { transition: none; }
-    .app { transform: none; }
+    .blob, .hero svg, .dock-item.bounce, .profile, .photos, .dock { animation: none !important; }
+    .hero svg { clip-path: none; }
+    .win, .art, .dock-item, .row, .slides img { transition: none !important; }
   }
 
   @media print {
-    :root { --sheet: #fff; --card: #fff; --ink: #000; --muted: #333; --rule: #999; --accent: #000; --chip: #eee; --stage: #fff; }
-    html, body { height: auto; }
-    body { font-size: 10.5pt; line-height: 1.4; }
-    .stage { display: block; padding: 0; min-height: 0; }
-    .phone { width: auto; height: auto; min-height: 0; border: 0; border-radius: 0; box-shadow: none; overflow: visible; background: #fff; }
-    .screen { height: auto; overflow: visible; background: #fff; }
-    .home, .island, .statusbar, .home-indicator, .hint, .appbar, .btn { display: none !important; }
-    .app { position: static; opacity: 1; visibility: visible; transform: none; display: block; background: #fff; }
-    .app-body { overflow: visible; padding: 0 0 10px; }
-    .lead { display: none; }
-    .card { padding: 8px 0; margin-bottom: 6px; border-bottom: 1px solid #ccc; break-inside: avoid; }
-    .print-head { display: block; margin-bottom: 14px; }
-    .print-head h1 { font-size: 22pt; color: #000; }
-    .print-head p { margin: 2px 0 0; }
-    .app::before { content: attr(data-title); display: block; font: 700 14pt var(--head); margin: 14px 0 6px; padding-bottom: 3px; border-bottom: 2px solid #000; }
-    a { text-decoration: none; }
+    html, body { height: auto; overflow: visible; background: #fff; color: #000; }
+    .wallpaper, .menubar, .desktop, .dock, #windows { display: none !important; }
+    .print-resume { display: block; font-size: 10.5pt; line-height: 1.4; }
+    .print-resume h1 { font: 700 24pt var(--ui); margin: 0; }
+    .print-resume h2 { font: 700 13pt var(--ui); margin: 14px 0 6px; padding-bottom: 2px; border-bottom: 1px solid #000; }
+    .print-resume h3 { font: 700 11pt var(--ui); margin: 8px 0 0; }
+    .print-resume p { margin: 2px 0; }
+    .print-resume ul { margin: 3px 0 6px; padding-left: 1.1rem; }
+    .print-resume .when { color: #333; }
+    .print-resume section { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
 
-<div class="stage">
-  <div class="phone" id="phone">
-    <div class="island" aria-hidden="true"></div>
-    <div class="statusbar" aria-hidden="true">
-      <span id="clock">9:41</span>
-      <span class="sb-right">
-        <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
-        <svg width="26" height="12" viewBox="0 0 26 12"><rect x="0.5" y="0.5" width="22" height="11" rx="3.5" fill="none" stroke="currentColor" opacity="0.5"/><rect x="2" y="2" width="19" height="8" rx="2.2"/><rect x="24" y="4" width="1.8" height="4" rx="0.9" opacity="0.5"/></svg>
-      </span>
-    </div>
-
-    <div class="screen">
-
-      <!-- Print-only header -->
-      <header class="print-head">
-        <h1>Vaishvik Vaghela</h1>
-        <p>Quality &amp; OPEX Engineer, Gunnebo India Pvt. Ltd., Halol, Gujarat</p>
-        <p>Vadodara, Gujarat, India – vaishvik2498@gmail.com</p>
-      </header>
-
-      <!-- Home -->
-      <main class="home" id="home">
-        <section class="widget" aria-label="Introduction">
-          <div class="widget-top">
-            <div class="avatar" aria-hidden="true">VV</div>
-            <div>
-              <h1>Vaishvik Vaghela</h1>
-              <p class="role">Quality &amp; OPEX Engineer</p>
-            </div>
-          </div>
-          <p class="widget-meta">
-            <span>Gunnebo India, Halol, Gujarat</span>
-            <span>Based in Vadodara, Gujarat</span>
-          </p>
-        </section>
-
-        <nav class="grid" aria-label="Apps">
-          <a class="icon" href="#experience">
-            <span class="tile t-exp"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
-            Experience
-          </a>
-          <a class="icon" href="#projects">
-            <span class="tile t-proj"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg></span>
-            Projects
-          </a>
-          <a class="icon" href="#skills">
-            <span class="tile t-skill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0M12 17l4-5M7 17h.01M17 17h.01M12 9V8.5"/></svg></span>
-            Skills
-          </a>
-          <a class="icon" href="#education">
-            <span class="tile t-edu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5"/></svg></span>
-            Education
-          </a>
-        </nav>
-
-        <nav class="dock" aria-label="Dock">
-          <a class="icon" href="#about">
-            <span class="tile t-notes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM9 8h6M9 12h6M9 16h3"/></svg></span>
-            <span>About</span>
-          </a>
-          <a class="icon" href="#contact">
-            <span class="tile t-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
-            <span>Contact</span>
-          </a>
-          <a class="icon" href="https://github.com/vaishvik2498-lab" target="_blank" rel="noopener">
-            <span class="tile t-code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span>
-            <span>GitHub (opens in a new tab)</span>
-          </a>
-          <a class="icon" href="#files">
-            <span class="tile t-file"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg></span>
-            <span>Resume PDF</span>
-          </a>
-        </nav>
-      </main>
-
-      <!-- About -->
-      <section class="app" id="about" data-title="Summary" aria-label="About">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>About</h2><span></span>
-        </header>
-        <div class="app-body">
-          <div class="card">
-            <h3>Hi, I’m Vaishvik.</h3>
-            <p>Quality control professional with a strong background in documentation, reporting, and compliance standards. I work methodically and understand manufacturing and production operations in depth.</p>
-            <p>I also have management experience: leading teams, putting protocols in place, and coordinating operations in fast-paced environments. I focus on continuous improvement.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Experience -->
-      <section class="app" id="experience" data-title="Experience" aria-label="Experience">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Experience</h2><span></span>
-        </header>
-        <div class="app-body">
-          <article class="card">
-            <h3>Engineer, Quality &amp; OPEX Department</h3>
-            <p class="sub">Gunnebo India Pvt. Ltd., Halol, Gujarat</p>
-            <p class="date">May 2025 – Present</p>
-            <ul>
-              <li>Carry out in-process and final inspections to keep products compliant with company and customer standards.</li>
-              <li>Support Operational Excellence (OPEX) projects by finding improvement areas with Lean and Six Sigma methods.</li>
-              <li>Take part in root cause analysis and corrective actions for internal and customer-reported issues.</li>
-              <li>Prepare inspection reports and quality documentation, and contribute to audits and CAPA implementation.</li>
-              <li>Work with cross-functional teams to streamline quality workflows and improve productivity.</li>
-              <li>Analyse quality KPIs and report on them to support continuous improvement.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Manager</h3>
-            <p class="sub">MLSE, Toronto, Ontario</p>
-            <p class="date">Dec 2022 – Sep 2024</p>
-            <ul>
-              <li>Led and motivated a diverse team, improving engagement, productivity, and attendance through coaching and feedback.</li>
-              <li>Put operational and security protocols in place for safe, efficient event delivery.</li>
-              <li>Handled recruitment, training, and performance management for frontline and security staff.</li>
-              <li>Coordinated logistics, emergency response, and crowd control at high-capacity events.</li>
-              <li>Analysed incident and performance reports to support continuous improvement.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Quality Inspector</h3>
-            <p class="sub">Trigo Quality Group, Guelph, Ontario</p>
-            <p class="date">Aug 2022 – Nov 2022</p>
-            <ul>
-              <li>Inspected manufactured components visually and dimensionally with calipers, micrometers, and gauges, to specification and ISO standards.</li>
-              <li>Worked with production teams to review work instructions and resolve non-conformities.</li>
-              <li>Helped reduce defects by improving inspection protocols and identifying root causes.</li>
-              <li>Checked inbound and outbound shipments to prevent customer returns.</li>
-              <li>Kept inspection records and supported CAPA implementation.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Industrial Engineering Intern</h3>
-            <p class="sub">L&amp;T, Gujarat, India</p>
-            <p class="date">Jun 2019</p>
-            <ul>
-              <li>Identified production bottlenecks and supported improvement projects to raise efficiency.</li>
-              <li>Ran time and motion studies to reduce waste and improve workflow on assembly lines.</li>
-              <li>Analysed workstation layouts and material flow to support process optimisation.</li>
-              <li>Gained exposure to production planning, preventive maintenance, and quality control.</li>
-              <li>Wrote a project report on the efficiency and waste-reduction improvements.</li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3>Quality Control Engineering Intern</h3>
-            <p class="sub">Shivani Plastics, Gujarat, India</p>
-            <p class="date">May 2018</p>
-            <ul>
-              <li>Designed and implemented quality control procedures across production stages.</li>
-              <li>Streamlined inspection processes, improving efficiency and cutting material waste.</li>
-              <li>Developed custom testing protocols so products met industry standards and customer specifications.</li>
-              <li>Worked with cross-functional teams to find root causes of defects and supported corrective actions.</li>
-              <li>Observed twin screw extrusion machines used to make plastic patterns, and learned about plastic flow behaviour and processing parameters.</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- Projects -->
-      <section class="app" id="projects" data-title="Project" aria-label="Projects">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Projects</h2><span></span>
-        </header>
-        <div class="app-body">
-          <article class="card">
-            <h3>Microfluidic device made by 3D printing, for colour mixing</h3>
-            <p class="sub">University project, Charusat University</p>
-            <p class="date">Jul 2019 – Apr 2020</p>
-            <p>Led the project to a 90% fabrication success rate for microfluidic device prototypes, using SOLIDWORKS and a quality management system to manage design iterations.</p>
-            <p>Chose FDM 3D printing to cut production cost by 80% compared with alternatives, and ran tests and analyses with close quality control. The devices reached an average dimensional accuracy of 98%, which suits precise fluid control.</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Skills -->
-      <section class="app" id="skills" data-title="Skills" aria-label="Skills">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Skills</h2><span></span>
-        </header>
-        <div class="app-body">
-          <section class="card">
-            <h3>Quality management</h3>
-            <ul class="chips">
-              <li>Six Sigma</li><li>TQM</li><li>Quality control</li><li>PPAP submission</li><li>Root cause analysis</li><li>Gauge R&amp;R</li><li>Quality management systems</li><li>ISO standards</li><li>CAPA</li><li>5S</li><li>5 Whys</li><li>Cost of quality</li><li>Kaizen</li><li>Process flow charts</li><li>Work measurement</li><li>Visual inspection</li><li>Product inspection</li><li>Data analysis</li><li>Forecasting and scheduling</li><li>Communication planning</li>
-            </ul>
-          </section>
-          <section class="card">
-            <h3>Technical</h3>
-            <ul class="chips">
-              <li>Injection molding</li><li>CNC</li><li>P&amp;ID drawings</li><li>CAD</li><li>Calibration</li><li>Geometric dimensioning and tolerancing</li>
-            </ul>
-          </section>
-          <section class="card">
-            <h3>Software</h3>
-            <ul class="chips">
-              <li>MS Office Suite</li><li>Minitab</li><li>AutoCAD</li><li>SOLIDWORKS</li>
-            </ul>
-          </section>
-          <section class="card">
-            <h3>General</h3>
-            <ul class="chips">
-              <li>Team leadership</li><li>Staff training and development</li><li>Decision-making</li><li>Complex problem-solving</li><li>Critical thinking</li><li>Time management</li><li>Communication</li><li>Active listening</li><li>Customer and client relations</li><li>Documentation</li><li>Data entry</li>
-            </ul>
-          </section>
-        </div>
-      </section>
-
-      <!-- Education -->
-      <section class="app" id="education" data-title="Education" aria-label="Education">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Education</h2><span></span>
-        </header>
-        <div class="app-body">
-          <article class="card">
-            <h3>Post Graduation in Quality Assurance Manufacturing and Management</h3>
-            <p class="sub">Conestoga College</p>
-            <p class="date">May 2022 – Dec 2022</p>
-          </article>
-          <article class="card">
-            <h3>Bachelor of Technology in Mechanical Engineering</h3>
-            <p class="sub">Charusat University</p>
-            <p class="date">Jul 2016 – May 2022</p>
-          </article>
-        </div>
-      </section>
-
-      <!-- Contact -->
-      <section class="app" id="contact" data-title="Contact" aria-label="Contact">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Contact</h2><span></span>
-        </header>
-        <div class="app-body">
-          <div class="card">
-            <dl class="rows">
-              <div class="row"><dt>Name</dt><dd>Vaishvik Vaghela</dd></div>
-              <div class="row"><dt>Email</dt><dd><a href="mailto:vaishvik2498@gmail.com">vaishvik2498@gmail.com</a></dd></div>
-              <div class="row"><dt>Location</dt><dd>Vadodara, Gujarat, India</dd></div>
-              <div class="row"><dt>Works at</dt><dd>Gunnebo India Pvt. Ltd., Halol, Gujarat</dd></div>
-            </dl>
-            <a class="btn" href="mailto:vaishvik2498@gmail.com">Write an email</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- Files -->
-      <section class="app" id="files" data-title="Resume" aria-label="Resume PDF">
-        <header class="appbar">
-          <a class="back" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Home</a>
-          <h2>Resume PDF</h2><span></span>
-        </header>
-        <div class="app-body">
-          <div class="card">
-            <h3>Vaishvik Vaghela – Resume</h3>
-            <p>Your browser’s print window opens. Choose <strong>Save as PDF</strong> as the printer to get a clean, one-document copy of everything in this site.</p>
-            <button class="btn" type="button" onclick="window.print()">Save as PDF</button>
-          </div>
-        </div>
-      </section>
-
-    </div>
-    <div class="home-indicator" aria-hidden="true"></div>
-  </div>
-  <p class="hint">Tap an app to open it. Press Esc to go back.</p>
+<div class="wallpaper" id="wallpaper" aria-hidden="true">
+  <i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i>
 </div>
 
+<header class="menubar">
+  <div class="mb-left">
+    <button type="button" class="mb-brand" data-open="about">Vaishvik Vaghela</button>
+    <button type="button" data-open="work">Work</button>
+    <button type="button" data-open="about">About</button>
+    <button type="button" data-open="contact">Contact</button>
+  </div>
+  <span id="clock" aria-hidden="true"></span>
+</header>
+
+<main class="desktop">
+  <h1 class="sr-only">Vaishvik Vaghela, Quality and OPEX Engineer</h1>
+
+  <aside class="widget profile" aria-label="Introduction">
+    <div class="p-head">
+      <span class="avatar" data-avatar>VV</span>
+      <div>
+        <p class="p-name">Vaishvik Vaghela</p>
+        <p class="p-role">Quality &amp; OPEX Engineer, Gunnebo India</p>
+      </div>
+    </div>
+    <ul class="rows" id="rows"></ul>
+  </aside>
+
+  <div class="hero" aria-hidden="true">
+    <svg viewBox="0 0 900 220">
+      <text x="40" y="150" font-size="140" textLength="820" lengthAdjust="spacingAndGlyphs">hey! i’m vaishvik</text>
+    </svg>
+  </div>
+
+  <button type="button" class="widget photos" id="photoWidget" data-open="photos" aria-label="Open photos" hidden>
+    <span class="slides" id="slides"></span>
+    <span class="cap"><b>Photos</b><span id="photoCount"></span></span>
+  </button>
+</main>
+
+<nav class="dock" id="dock" aria-label="Apps">
+  <button type="button" class="dock-item" data-open="work" data-label="Work" aria-label="Work">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab6f7"/><stop offset="1" stop-color="#2a6fd6"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gw)"/><circle cx="28" cy="28" r="17" fill="#fff" opacity="0.95"/><path d="M36 20L30.5 30.5L25.5 25.5Z" fill="#f0453a"/><path d="M20 36L25.5 25.5L30.5 30.5Z" fill="#c9d1d6"/></svg>
+  </button>
+  <button type="button" class="dock-item" id="dockPhotos" data-open="photos" data-label="Photos" aria-label="Photos" hidden>
+    <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#fff"/><g transform="translate(28 28)"><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#ff6b6b" opacity="0.85"/><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#ffb347" opacity="0.85" transform="rotate(60)"/><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#ffe066" opacity="0.85" transform="rotate(120)"/><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#6bd36b" opacity="0.85" transform="rotate(180)"/><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#4dabf7" opacity="0.85" transform="rotate(240)"/><ellipse cx="0" cy="-9" rx="5.5" ry="9" fill="#b07cf0" opacity="0.85" transform="rotate(300)"/></g></svg>
+  </button>
+  <button type="button" class="dock-item" data-open="about" data-label="About" aria-label="About">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#fff"/><path d="M0 13A13 13 0 0 1 13 0h30a13 13 0 0 1 13 13v7H0z" fill="#f6c940"/><path d="M10 30h36M10 37h36M10 44h22" stroke="#cfd5d8" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <span class="sep" aria-hidden="true"></span>
+  <button type="button" class="dock-item" data-open="contact" data-label="Contact" aria-label="Contact">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe08a"/><stop offset="1" stop-color="#25b04a"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gm)"/><ellipse cx="28" cy="26" rx="17" ry="13" fill="#fff"/><path d="M14 38l-4 8 11-5z" fill="#fff"/></svg>
+  </button>
+  <button type="button" class="dock-item" data-open="skills" data-label="Skills" aria-label="Skills">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d2d7db"/><stop offset="1" stop-color="#9ba3a9"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gs)"/><circle cx="28" cy="28" r="13" fill="none" stroke="#4d555b" stroke-width="7" stroke-dasharray="5.1 5.1"/><circle cx="28" cy="28" r="11" fill="#4d555b"/><circle cx="28" cy="28" r="4.5" fill="#d2d7db"/></svg>
+  </button>
+  <button type="button" class="dock-item" id="printBtn" data-label="Save resume as PDF" aria-label="Save resume as PDF">
+    <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#f1f4f6"/><path d="M16 10h17l8 8v28H16z" fill="#fff" stroke="#8b979c" stroke-width="2" stroke-linejoin="round"/><path d="M33 10v8h8" fill="none" stroke="#8b979c" stroke-width="2"/><rect x="19" y="31" width="18" height="9" rx="2" fill="#e5483d"/><text x="28" y="38" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif">PDF</text></svg>
+  </button>
+</nav>
+
+<div id="windows">
+
+  <section class="win" id="win-work" role="dialog" aria-label="Work" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Work window"></button><button type="button" class="l min" aria-label="Minimise Work window"></button><button type="button" class="l max" aria-label="Enlarge Work window"></button></div><span class="wtitle">Work</span></div>
+    <div class="win-body">
+      <div class="toolbar">
+        <button type="button" class="pill" id="workBack">‹ Desktop</button>
+        <div class="seg" id="workTabs" role="tablist" aria-label="Work sections">
+          <button type="button" role="tab" data-tab="experience" aria-selected="true">Experience</button>
+          <button type="button" role="tab" data-tab="projects" aria-selected="false">Project</button>
+        </div>
+        <span class="pill urlpill" id="workUrl">vaishvik2498-lab.github.io/work</span>
+      </div>
+      <div class="scroll" id="workBody"></div>
+    </div>
+  </section>
+
+  <section class="win" id="win-about" role="dialog" aria-label="About" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close About window"></button><button type="button" class="l min" aria-label="Minimise About window"></button><button type="button" class="l max" aria-label="Enlarge About window"></button></div><span class="wtitle">Vaishvik’s Notes</span></div>
+    <div class="win-body"><div class="split">
+      <div class="side"><h4>Pinned</h4>
+        <button type="button" class="item" data-note="about" aria-current="true">about<small>Experience, education and focus</small></button>
+        <button type="button" class="item" data-note="summary" aria-current="false">summary<small>A short introduction</small></button>
+      </div>
+      <div class="main" id="noteBody"></div>
+    </div></div>
+  </section>
+
+  <section class="win" id="win-contact" role="dialog" aria-label="Contact" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Contact window"></button><button type="button" class="l min" aria-label="Minimise Contact window"></button><button type="button" class="l max" aria-label="Enlarge Contact window"></button></div><span class="wtitle">Messages</span></div>
+    <div class="win-body"><div class="chat" id="chatBody"></div></div>
+  </section>
+
+  <section class="win" id="win-skills" role="dialog" aria-label="Skills" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Skills window"></button><button type="button" class="l min" aria-label="Minimise Skills window"></button><button type="button" class="l max" aria-label="Enlarge Skills window"></button></div><span class="wtitle">Skills</span></div>
+    <div class="win-body"><div class="split">
+      <div class="side" id="skillSide"></div>
+      <div class="main" id="skillBody"></div>
+    </div></div>
+  </section>
+
+  <section class="win" id="win-photos" role="dialog" aria-label="Photos" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Photos window"></button><button type="button" class="l min" aria-label="Minimise Photos window"></button><button type="button" class="l max" aria-label="Enlarge Photos window"></button></div><span class="wtitle">Photos</span></div>
+    <div class="win-body"><div class="scroll"><div class="pgrid" id="pgrid"></div></div></div>
+  </section>
+
+</div>
+
+<div class="print-resume" id="printResume"></div>
+
+<noscript>
+  <div style="position:fixed;inset:0;background:#fff;color:#000;padding:24px;overflow:auto;z-index:99999;font-family:sans-serif">
+    <h1>Vaishvik Vaghela</h1>
+    <p>Quality &amp; OPEX Engineer at Gunnebo India Pvt. Ltd., Halol, Gujarat.</p>
+    <p>Email: <a href="mailto:vaishvik2498@gmail.com">vaishvik2498@gmail.com</a></p>
+    <p>This site needs JavaScript to show my full experience, skills and education.</p>
+  </div>
+</noscript>
+
 <script>
-  (function () {
-    var phone = document.getElementById('phone');
-    var home = document.getElementById('home');
-    var apps = Array.prototype.slice.call(document.querySelectorAll('.app'));
-    var clock = document.getElementById('clock');
-    var lastId = '';
+(function () {
+  'use strict';
 
-    function tick() {
-      try {
-        clock.textContent = new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', hour12: false });
-      } catch (e) {}
-    }
-    tick();
-    setInterval(tick, 30000);
+  var DATA = {
+    name: 'Vaishvik Vaghela',
+    role: 'Quality & OPEX Engineer',
+    email: 'vaishvik2498@gmail.com',
+    place: 'Vadodara, Gujarat, India',
+    summary: [
+      'Quality control professional with a strong background in documentation, reporting, and compliance standards. I work methodically and understand manufacturing and production operations in depth.',
+      'I also have management experience: leading teams, putting protocols in place, and coordinating operations in fast-paced environments. I focus on continuous improvement.'
+    ],
+    focus: ['Quality control', 'Lean and Six Sigma', 'Root cause analysis', 'CAPA', 'Team leadership'],
+    exp: [
+      { id: 'gunnebo', org: 'Gunnebo India', company: 'Gunnebo India Pvt. Ltd.', role: 'Engineer, Quality & OPEX Department', short: 'Quality & OPEX Engineer', place: 'Halol, Gujarat', when: 'May 2025 – Present', year: '2025', bar: '#5aa7e6', c1: '#0b5560', c2: '#1792a0',
+        blurb: 'Inspections, root cause analysis, and improvement work that keeps products to company and customer standards.',
+        focus: 'Quality control, Lean and Six Sigma, CAPA',
+        hl: ['<b>Run in-process and final inspections</b> so products meet company and customer standards.', '<b>Support OPEX projects</b> by finding improvement areas with Lean and Six Sigma methods.'],
+        bullets: ['Take part in root cause analysis and corrective actions for internal and customer-reported issues.', 'Prepare inspection reports and quality documentation, and contribute to audits and CAPA implementation.', 'Work with cross-functional teams to streamline quality workflows and improve productivity.', 'Analyse quality KPIs and report on them to support continuous improvement.'] },
+      { id: 'mlse', org: 'MLSE', company: 'MLSE', role: 'Manager', short: 'Manager', place: 'Toronto, Ontario', when: 'Dec 2022 – Sep 2024', year: '2022–2024', bar: '#7bc88f', c1: '#1b3270', c2: '#4565b8',
+        blurb: 'Led a diverse team and put safety and operating protocols in place for high-capacity events.',
+        focus: 'Team leadership, safety protocols, event operations',
+        hl: ['<b>Led and motivated a diverse team</b>, improving engagement, productivity, and attendance through coaching and feedback.', '<b>Put operational and security protocols in place</b> for safe, efficient event delivery.'],
+        bullets: ['Handled recruitment, training, and performance management for frontline and security staff.', 'Coordinated logistics, emergency response, and crowd control at high-capacity events.', 'Analysed incident and performance reports to support continuous improvement.'] },
+      { id: 'trigo', org: 'Trigo Quality Group', company: 'Trigo Quality Group', role: 'Quality Inspector', short: 'Quality Inspector', place: 'Guelph, Ontario', when: 'Aug 2022 – Nov 2022', year: '2022', bar: '#f0c24a', c1: '#2c4a3e', c2: '#5b8c76',
+        blurb: 'Visual and dimensional inspection of manufactured parts to specification and ISO standards.',
+        focus: 'Visual and dimensional inspection, ISO standards, CAPA',
+        hl: ['<b>Inspected manufactured components</b> visually and dimensionally with calipers, micrometers, and gauges, to specification and ISO standards.', '<b>Helped reduce defects</b> by improving inspection protocols and identifying root causes.'],
+        bullets: ['Worked with production teams to review work instructions and resolve non-conformities.', 'Checked inbound and outbound shipments to prevent customer returns.', 'Kept inspection records and supported CAPA implementation.'] },
+      { id: 'lt', org: 'L&T', company: 'L&T', role: 'Industrial Engineering Intern', short: 'Industrial Engineering Intern', place: 'Gujarat, India', when: 'Jun 2019', year: '2019', bar: '#ee8fb0', c1: '#4a3a6e', c2: '#8068b0',
+        blurb: 'Time and motion studies and bottleneck analysis on assembly lines.',
+        focus: 'Time and motion studies, process optimisation',
+        hl: ['<b>Ran time and motion studies</b> to reduce waste and improve workflow on assembly lines.', '<b>Identified production bottlenecks</b> and supported improvement projects to raise efficiency.'],
+        bullets: ['Analysed workstation layouts and material flow to support process optimisation.', 'Gained exposure to production planning, preventive maintenance, and quality control.', 'Wrote a project report on the efficiency and waste-reduction improvements.'] },
+      { id: 'shivani', org: 'Shivani Plastics', company: 'Shivani Plastics', role: 'Quality Control Engineering Intern', short: 'Quality Control Intern', place: 'Gujarat, India', when: 'May 2018', year: '2018', bar: '#e9a15a', c1: '#7a4a1c', c2: '#cf8a3a',
+        blurb: 'Quality control procedures and testing protocols across plastics production.',
+        focus: 'Quality control procedures, testing protocols, root causes',
+        hl: ['<b>Designed and implemented quality control procedures</b> across production stages.', '<b>Developed custom testing protocols</b> so products met industry standards and customer specifications.'],
+        bullets: ['Streamlined inspection processes, improving efficiency and cutting material waste.', 'Worked with cross-functional teams to find root causes of defects and supported corrective actions.', 'Observed twin screw extrusion machines used to make plastic patterns, and learned about plastic flow behaviour and processing parameters.'] }
+    ],
+    proj: [
+      { id: 'microfluidic', org: 'Microfluidic device', company: 'Charusat University', role: 'Fabrication using 3D printing, for colour mixing', short: 'Colour mixing application', place: 'Charusat University', when: 'Jul 2019 – Apr 2020', year: '2019–2020', bar: '#d4684f', c1: '#8a3a2e', c2: '#d4684f', kind: 'project',
+        blurb: 'A 90% fabrication success rate and 80% lower production cost than alternatives.',
+        focus: '3D printing, microfluidics, cost of quality',
+        hl: ['<b>90% fabrication success rate</b> for microfluidic device prototypes.', '<b>80% lower production cost</b> than alternatives, by using FDM 3D printing.', '<b>98% average dimensional accuracy</b>, which suits precise fluid control.'],
+        about: ['I led the project and used SOLIDWORKS and a quality management system to manage design iterations.', 'I chose FDM 3D printing with the cost of quality in mind, and ran tests and analyses with close quality control.'] }
+    ],
+    skills: [
+      { name: 'Quality management', items: ['Six Sigma', 'TQM', 'Quality control', 'PPAP submission', 'Root cause analysis', 'Gauge R&R', 'Quality management systems', 'ISO standards', 'CAPA', '5S', '5 Whys', 'Cost of quality', 'Kaizen', 'Process flow charts', 'Work measurement', 'Visual inspection', 'Product inspection', 'Data analysis', 'Forecasting and scheduling', 'Communication planning'] },
+      { name: 'Technical', items: ['Injection molding', 'CNC', 'P&ID drawings', 'CAD', 'Calibration', 'Geometric dimensioning and tolerancing'] },
+      { name: 'Software', items: ['MS Office Suite', 'Minitab', 'AutoCAD', 'SOLIDWORKS'] },
+      { name: 'General', items: ['Team leadership', 'Staff training and development', 'Decision-making', 'Complex problem-solving', 'Critical thinking', 'Time management', 'Communication', 'Active listening', 'Customer and client relations', 'Documentation', 'Data entry'] }
+    ],
+    edu: [
+      { what: 'Post Graduation in Quality Assurance Manufacturing and Management', where: 'Conestoga College', when: 'May 2022 – Dec 2022', short: 'Post Graduation, QA Manufacturing and Management' },
+      { what: 'Bachelor of Technology in Mechanical Engineering', where: 'Charusat University', when: 'Jul 2016 – May 2022', short: 'B.Tech, Mechanical Engineering' }
+    ]
+  };
+  var ITEMS = DATA.exp.concat(DATA.proj);
 
-    function route() {
-      var id = location.hash.slice(1);
-      var target = null;
-      apps.forEach(function (a) { if (a.id === id) target = a; });
-      apps.forEach(function (a) {
-        var open = a === target;
-        a.classList.toggle('open', open);
-        a.inert = !open;
-      });
-      home.inert = !!target;
-      phone.classList.toggle('in-app', !!target);
-      if (target) {
-        target.querySelector('.app-body').scrollTop = 0;
-        var back = target.querySelector('.back');
-        if (back) back.focus({ preventScroll: true });
-        lastId = id;
-      } else if (lastId) {
-        var icon = document.querySelector('a.icon[href="#' + lastId + '"]');
-        if (icon) icon.focus({ preventScroll: true });
-        lastId = '';
-      }
-    }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  function $(sel, root) { return (root || document).querySelector(sel); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var mobileMQ = window.matchMedia('(max-width: 760px)');
 
-    window.addEventListener('hashchange', route);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && location.hash.length > 1) location.hash = '';
+  /* ---------- Clock ---------- */
+  var clock = $('#clock');
+  function tick() {
+    try { clock.textContent = new Date().toLocaleString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' }); } catch (e) {}
+  }
+  tick(); setInterval(tick, 20000);
+
+  /* ---------- Wallpaper parallax ---------- */
+  var wp = $('#wallpaper');
+  if (!reduced) {
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      wp.style.setProperty('--px', ((e.clientX / window.innerWidth) - 0.5).toFixed(3));
+      wp.style.setProperty('--py', ((e.clientY / window.innerHeight) - 0.5).toFixed(3));
     });
-    route();
-  })();
+  }
+
+  /* ---------- Profile rows ---------- */
+  $('#rows').innerHTML = DATA.exp.slice(0, 4).map(function (it) {
+    return '<li><button type="button" class="row" data-case="' + it.id + '" style="--bar:' + it.bar + '"><span><b>' + esc(it.org) + '</b><small>' + esc(it.short) + '</small></span><time>' + esc(it.year.split('–')[0]) + '</time></button></li>';
+  }).join('');
+
+  /* ---------- Avatar and photos (optional files in the repo) ---------- */
+  function probe(src, ok, fail) {
+    var im = new Image();
+    im.onload = function () { ok(im); };
+    im.onerror = function () { if (fail) fail(); };
+    im.src = src;
+  }
+  var avatarSrc = null;
+  function paintAvatars() {
+    $$('[data-avatar]').forEach(function (a) {
+      if (avatarSrc) a.innerHTML = '<img src="' + avatarSrc + '" alt="Vaishvik Vaghela">';
+      else a.textContent = 'VV';
+    });
+  }
+  probe('avatar.jpg', function () { avatarSrc = 'avatar.jpg'; paintAvatars(); });
+
+  var photos = [];
+  var pending = 8;
+  function photosDone() {
+    if (--pending > 0) return;
+    photos.sort(function (a, b) { return a.n - b.n; });
+    if (!photos.length) return;
+    var n = photos.length;
+    $('#photoCount').textContent = n + (n === 1 ? ' photo' : ' photos');
+    $('#slides').innerHTML = photos.map(function (p, i) { return '<img src="' + p.src + '" alt="" class="' + (i === 0 ? 'on' : '') + '">'; }).join('');
+    $('#pgrid').innerHTML = photos.map(function (p) { return '<a href="' + p.src + '" target="_blank" rel="noopener"><img src="' + p.src + '" alt="Photo ' + p.n + '" loading="lazy"></a>'; }).join('');
+    $('#photoWidget').hidden = false;
+    $('#dockPhotos').hidden = false;
+    if (n > 1 && !reduced) {
+      var imgs = $$('#slides img'), cur = 0;
+      setInterval(function () {
+        imgs[cur].classList.remove('on');
+        cur = (cur + 1) % imgs.length;
+        imgs[cur].classList.add('on');
+      }, 4500);
+    }
+    if (location.hash === '#photos') openWin('photos');
+  }
+  for (var pi = 1; pi <= 8; pi++) {
+    (function (n) {
+      var src = 'photo-' + n + '.jpg';
+      probe(src, function () { photos.push({ n: n, src: src }); photosDone(); }, photosDone);
+    })(pi);
+  }
+
+  /* ---------- Work window ---------- */
+  var work = { tab: 'experience', detail: null };
+  var workBody = $('#workBody'), workBack = $('#workBack'), workTabs = $('#workTabs'), workUrl = $('#workUrl');
+
+  function cardHTML(it) {
+    return '<button type="button" class="wcard" data-case="' + it.id + '" style="--c1:' + it.c1 + ';--c2:' + it.c2 + '">' +
+      '<span class="art"><img src="work-' + it.id + '.jpg" alt="" onerror="this.remove()">' +
+      '<span class="tag">' + esc(it.company) + ' · ' + esc(it.year) + '</span>' +
+      '<span class="big">' + esc(it.org) + '</span><span class="small">' + esc(it.short) + '</span></span>' +
+      '<span class="cap2">' + esc(it.blurb) + '</span></button>';
+  }
+  function renderWork() {
+    var it = work.detail && ITEMS.filter(function (x) { return x.id === work.detail; })[0];
+    if (it) {
+      workBack.textContent = '‹ Work';
+      workTabs.style.visibility = 'hidden';
+      workUrl.textContent = 'vaishvik2498-lab.github.io/work/' + it.id;
+      var others = ITEMS.filter(function (x) { return x.id !== it.id; }).slice(0, 4);
+      workBody.innerHTML =
+        '<article class="detail"><h2>' + esc(it.org) + '</h2><p class="orgline">' + esc(it.role) + '</p>' +
+        '<dl class="meta"><div><dt>Year</dt><dd>' + esc(it.when) + '</dd></div><div><dt>Where</dt><dd>' + esc(it.place) + '</dd></div><div><dt>Focus</dt><dd>' + esc(it.focus) + '</dd></div></dl>' +
+        '<h3>Highlights</h3><ul class="hl">' + it.hl.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' +
+        (it.bullets ? '<h3>Responsibilities</h3><ul class="plain">' + it.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
+                    : '<h3>About the project</h3>' + it.about.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('')) +
+        '<h3>Also check out</h3><div class="more">' + others.map(function (o) { return '<button type="button" data-case="' + o.id + '">' + esc(o.org) + '</button>'; }).join('') + '</div></article>';
+    } else {
+      workBack.textContent = '‹ Desktop';
+      workTabs.style.visibility = 'visible';
+      workUrl.textContent = 'vaishvik2498-lab.github.io/work';
+      var list = work.tab === 'projects' ? DATA.proj : DATA.exp;
+      workBody.innerHTML = '<div class="grid">' + list.map(cardHTML).join('') + '</div>';
+    }
+    workBody.scrollTop = 0;
+  }
+  workTabs.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-tab]'); if (!b) return;
+    work.tab = b.getAttribute('data-tab');
+    $$('[data-tab]', workTabs).forEach(function (x) { x.setAttribute('aria-selected', x === b ? 'true' : 'false'); });
+    renderWork();
+  });
+  workBack.addEventListener('click', function () {
+    if (work.detail) { work.detail = null; renderWork(); } else closeWin('work');
+  });
+
+  /* ---------- About (Notes) ---------- */
+  var noteBody = $('#noteBody'), noteState = 'about';
+  function renderNote() {
+    $$('[data-note]').forEach(function (b) { b.setAttribute('aria-current', b.getAttribute('data-note') === noteState ? 'true' : 'false'); });
+    var head = '<div class="nhead"><span class="avatar" data-avatar>VV</span><div><b>' + esc(DATA.name) + '</b><span>' + esc(DATA.role) + '</span></div></div>';
+    if (noteState === 'summary') {
+      noteBody.innerHTML = head + DATA.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    } else {
+      noteBody.innerHTML = head +
+        '<h3>Work history</h3>' + DATA.exp.map(function (it) { return '<button type="button" class="hist" data-case="' + it.id + '"><span><b>' + esc(it.org) + '</b> – ' + esc(it.short) + '</span><time>' + esc(it.when) + '</time></button>'; }).join('') +
+        '<h3>Project</h3>' + DATA.proj.map(function (it) { return '<button type="button" class="hist" data-case="' + it.id + '"><span><b>' + esc(it.org) + '</b> – ' + esc(it.short) + '</span><time>' + esc(it.when) + '</time></button>'; }).join('') +
+        '<h3>Education</h3>' + DATA.edu.map(function (e) { return '<div class="hist" style="cursor:default"><span><b>' + esc(e.where) + '</b> – ' + esc(e.short) + '</span><time>' + esc(e.when) + '</time></div>'; }).join('') +
+        '<h3>Focus areas</h3><ul class="chips">' + DATA.focus.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>';
+    }
+    paintAvatars();
+  }
+  $('#win-about .side').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-note]'); if (!b) return;
+    noteState = b.getAttribute('data-note'); renderNote();
+  });
+
+  /* ---------- Contact (Messages) ---------- */
+  $('#chatBody').innerHTML =
+    '<div class="chat-head"><span class="avatar" data-avatar>VV</span><b>' + esc(DATA.name) + '</b></div>' +
+    '<div class="bubble"><div><small>Email</small><span>' + esc(DATA.email) + '</span></div><button type="button" class="copy" data-copy="' + esc(DATA.email) + '">Copy</button></div>' +
+    '<div class="bubble"><div><small>Location</small><span>' + esc(DATA.place) + '</span></div></div>' +
+    '<div class="bubble"><div><small>Works at</small><span>Gunnebo India Pvt. Ltd., Halol, Gujarat</span></div></div>' +
+    '<a class="compose" href="mailto:' + esc(DATA.email) + '">Write an email</a>';
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-copy]'); if (!c) return;
+    var text = c.getAttribute('data-copy');
+    function done() { c.textContent = 'Copied'; setTimeout(function () { c.textContent = 'Copy'; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { done(); });
+    } else {
+      var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+      try { document.execCommand('copy'); } catch (err) {}
+      document.body.removeChild(t); done();
+    }
+  });
+
+  /* ---------- Skills (Settings) ---------- */
+  var skillState = 0;
+  function renderSkills() {
+    $('#skillSide').innerHTML = '<h4>Skills</h4>' + DATA.skills.map(function (s, i) {
+      return '<button type="button" class="item" data-skill="' + i + '" aria-current="' + (i === skillState ? 'true' : 'false') + '">' + esc(s.name) + '<small>' + s.items.length + ' skills</small></button>';
+    }).join('');
+    var s = DATA.skills[skillState];
+    $('#skillBody').innerHTML = '<h3 style="margin-top:0">' + esc(s.name) + '</h3><ul class="chips">' + s.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  $('#skillSide').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-skill]'); if (!b) return;
+    skillState = +b.getAttribute('data-skill'); renderSkills();
+  });
+
+  /* ---------- Print version ---------- */
+  function buildPrint() {
+    function job(it) {
+      var lis = it.hl.map(function (h) { return '<li>' + h.replace(/<\/?b>/g, '') + '</li>'; }).concat((it.bullets || it.about || []).map(function (b) { return '<li>' + esc(b) + '</li>'; })).join('');
+      return '<section><h3>' + esc(it.role) + ', ' + esc(it.company) + '</h3><p class="when">' + esc(it.place) + ' – ' + esc(it.when) + '</p><ul>' + lis + '</ul></section>';
+    }
+    $('#printResume').innerHTML =
+      '<h1>' + esc(DATA.name) + '</h1><p>' + esc(DATA.role) + ', Gunnebo India Pvt. Ltd., Halol, Gujarat</p><p>' + esc(DATA.place) + ' – ' + esc(DATA.email) + '</p>' +
+      '<h2>Summary</h2>' + DATA.summary.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
+      '<h2>Experience</h2>' + DATA.exp.map(job).join('') +
+      '<h2>Project</h2>' + DATA.proj.map(job).join('') +
+      '<h2>Skills</h2>' + DATA.skills.map(function (s) { return '<p><b>' + esc(s.name) + ':</b> ' + esc(s.items.join(', ')) + '</p>'; }).join('') +
+      '<h2>Education</h2>' + DATA.edu.map(function (e) { return '<p><b>' + esc(e.what) + '</b>, ' + esc(e.where) + ' (' + esc(e.when) + ')</p>'; }).join('');
+  }
+  $('#printBtn').addEventListener('click', function () { window.print(); });
+
+  /* ---------- Window manager ---------- */
+  var wins = {};
+  $$('.win').forEach(function (w) { wins[w.id.replace('win-', '')] = w; });
+  var z = 20, placedCount = 0, openers = {};
+
+  function dockItem(id) { return $('.dock-item[data-open="' + id + '"]'); }
+
+  function place(w) {
+    if (mobileMQ.matches || w.dataset.placed) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var off = (placedCount++ % 4) * 30;
+    var left = Math.max(10, (vw - w.offsetWidth) / 2 - 50 + off);
+    var top = Math.max(50, (vh - w.offsetHeight) / 2 - 24 + off);
+    w.style.left = left + 'px'; w.style.top = top + 'px';
+    w.dataset.placed = '1';
+  }
+  function focusWin(id) {
+    var w = wins[id]; if (!w) return;
+    w.style.zIndex = ++z;
+    $$('.win').forEach(function (x) { x.classList.toggle('active', x === w); });
+  }
+  function openWin(id, opener) {
+    var w = wins[id]; if (!w) return;
+    if (opener) openers[id] = opener;
+    if (id === 'work' && !work.rendered) { work.rendered = true; renderWork(); }
+    place(w);
+    var di = dockItem(id);
+    if (di && !w.classList.contains('open') && !reduced && !mobileMQ.matches) {
+      var ir = di.getBoundingClientRect();
+      w.style.transformOrigin = (ir.left + ir.width / 2 - w.offsetLeft) + 'px ' + (ir.top - w.offsetTop) + 'px';
+    }
+    w.inert = false;
+    w.classList.add('open');
+    focusWin(id);
+    if (di) {
+      di.classList.add('on');
+      if (!reduced) { di.classList.remove('bounce'); void di.offsetWidth; di.classList.add('bounce'); }
+    }
+    w.focus({ preventScroll: true });
+  }
+  function closeWin(id) {
+    var w = wins[id]; if (!w) return;
+    w.classList.remove('open');
+    w.inert = true;
+    var di = dockItem(id); if (di) di.classList.remove('on');
+    var back = openers[id];
+    if (back && document.body.contains(back) && !back.closest('[inert]')) back.focus({ preventScroll: true });
+  }
+  function topOpen() {
+    var best = null;
+    $$('.win.open').forEach(function (w) { if (!best || (+w.style.zIndex || 0) > (+best.style.zIndex || 0)) best = w; });
+    return best;
+  }
+
+  function openCase(id) {
+    work.detail = id;
+    work.tab = DATA.proj.some(function (p) { return p.id === id; }) ? 'projects' : 'experience';
+    $$('[data-tab]', workTabs).forEach(function (x) { x.setAttribute('aria-selected', x.getAttribute('data-tab') === work.tab ? 'true' : 'false'); });
+    work.rendered = true; renderWork();
+  }
+
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-case]');
+    if (c) { openCase(c.getAttribute('data-case')); openWin('work', c); return; }
+    var o = e.target.closest('[data-open]');
+    if (o) {
+      var id = o.getAttribute('data-open');
+      if (id === 'work' && !wins.work.classList.contains('open')) { work.detail = null; work.rendered = true; renderWork(); }
+      openWin(id, o); return;
+    }
+    var l = e.target.closest('.l');
+    if (l) {
+      var w = l.closest('.win'), wid = w.id.replace('win-', '');
+      if (l.classList.contains('max')) w.classList.toggle('max'); else closeWin(wid);
+      return;
+    }
+    var win = e.target.closest('.win');
+    if (win) focusWin(win.id.replace('win-', ''));
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { var t = topOpen(); if (t) closeWin(t.id.replace('win-', '')); }
+  });
+
+  // Dragging
+  var drag = null;
+  document.addEventListener('pointerdown', function (e) {
+    var tb = e.target.closest('.titlebar');
+    if (!tb || e.target.closest('button') || mobileMQ.matches) return;
+    var w = tb.closest('.win');
+    if (w.classList.contains('max')) return;
+    focusWin(w.id.replace('win-', ''));
+    drag = { w: w, dx: e.clientX - w.offsetLeft, dy: e.clientY - w.offsetTop };
+    tb.setPointerCapture(e.pointerId);
+  });
+  document.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    var vw = window.innerWidth, vh = window.innerHeight;
+    var left = Math.min(Math.max(e.clientX - drag.dx, 80 - drag.w.offsetWidth), vw - 80);
+    var top = Math.min(Math.max(e.clientY - drag.dy, 36), vh - 50);
+    drag.w.style.left = left + 'px'; drag.w.style.top = top + 'px';
+  });
+  function endDrag() { drag = null; }
+  document.addEventListener('pointerup', endDrag);
+  document.addEventListener('pointercancel', endDrag);
+
+  // Dock magnification (mouse only)
+  var dock = $('#dock');
+  dock.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse' || reduced) return;
+    $$('.dock-item', dock).forEach(function (it) {
+      if (it.hidden) return;
+      var r = it.getBoundingClientRect();
+      var d = Math.abs(e.clientX - (r.left + r.width / 2));
+      it.style.setProperty('--s', (1 + 0.55 * Math.max(0, 1 - d / 120)).toFixed(3));
+    });
+  });
+  dock.addEventListener('pointerleave', function () {
+    $$('.dock-item', dock).forEach(function (it) { it.style.setProperty('--s', 1); });
+  });
+
+  /* ---------- Start ---------- */
+  renderNote(); renderSkills(); buildPrint(); paintAvatars();
+  var start = location.hash.slice(1);
+  if (wins[start] && start !== 'photos') setTimeout(function () { openWin(start); }, 600);
+})();
 </script>
 </body>
 </html>

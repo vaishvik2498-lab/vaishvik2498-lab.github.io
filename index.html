@@ -399,6 +399,22 @@
   .check { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; }
   .check input { margin-top: 4px; }
 
+  /* Now listening + logos */
+  .eqbars { flex: none; display: flex; align-items: flex-end; gap: 3px; width: 26px; height: 26px; }
+  .eqbars i { display: block; width: 6px; height: 100%; background: #fff; border-radius: 2px; transform-origin: bottom; animation: eq 0.8s ease-in-out infinite alternate; }
+  .eqbars i:nth-child(2) { animation-delay: -0.3s; }
+  .eqbars i:nth-child(3) { animation-delay: -0.55s; }
+  .wr-list li:first-child .eqbars { width: 34px; height: 34px; }
+  .logo { position: absolute; z-index: 2; top: 12px; right: 12px; display: flex; align-items: center; height: 36px; padding: 0 10px; background: #fff; border-radius: 10px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18); }
+  .art .logo img { position: static; width: auto; height: auto; max-height: 24px; max-width: 110px; object-fit: contain; display: block; }
+  .dlogo { display: inline-flex; align-items: center; margin: 0 0 14px; padding: 8px 14px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+  .dlogo img { display: block; height: 34px; width: auto; max-width: 180px; object-fit: contain; }
+  .logorow { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .logorow .pv { width: 70px; height: 40px; flex: none; display: grid; place-items: center; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+  .logorow .pv img { max-width: 60px; max-height: 30px; object-fit: contain; }
+  .logorow .nmx { flex: 1; min-width: 0; }
+  .logorow input[type=file] { width: 100%; max-width: 100%; }
+
   .print-resume { display: none; }
 
   /* Narrow screens */
@@ -434,7 +450,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wr-list li, .wr-gen li, .wr-stat, .quote, .mb-btn .eq rect { animation: none !important; }
+    .wr-list li, .wr-gen li, .wr-stat, .quote, .mb-btn .eq rect, .eqbars i { animation: none !important; }
     .blob, .hero svg, .dock-item.bounce, .profile, .photos, .dock { animation: none !important; }
     .hero svg { clip-path: none; }
     .win, .art, .dock-item, .row, .slides img { transition: none !important; }
@@ -719,7 +735,7 @@
   probe('avatar.jpg', function () { avatarSrc = 'avatar.jpg'; paintAvatars(); });
 
   /* ---------- Site content (content.json in the repo) ---------- */
-  function emptyContent() { return { photos: [], quotes: [], movies: [], music: {}, bgmusic: null }; }
+  function emptyContent() { return { photos: [], quotes: [], movies: [], music: {}, bgmusic: null, logos: {} }; }
   var CONTENT = emptyContent();
   var slideTimer = null;
   var movieState = 0, musicTab = '', musicCount = null;
@@ -785,43 +801,24 @@
     }
     requestAnimationFrame(step);
   }
+  function listeningList() {
+    var m = CONTENT.music || {};
+    if (m.listening && m.listening.length) return m.listening;
+    if (m.obsessed && m.obsessed.length) return m.obsessed;
+    if (m.onRepeat && m.onRepeat.title) return [m.onRepeat];
+    return [];
+  }
   function renderMusic() {
-    var m = CONTENT.music || {}, tabs = [];
-    var artists = m.artists || [], tracks = m.tracks || [], genres = m.genres || [], emb = embedInfo(m.playlist);
-    var obs = (m.obsessed && m.obsessed.length) ? m.obsessed : ((m.onRepeat && m.onRepeat.title) ? [m.onRepeat] : []);
-    if (m.minutes || obs.length) tabs.push(['overview', 'Overview']);
-    if (artists.length) tabs.push(['artists', 'Top artists']);
-    if (tracks.length) tabs.push(['songs', 'Top songs']);
-    if (genres.length) tabs.push(['genres', 'Genres']);
-    if (emb) tabs.push(['playlist', 'Playlist']);
+    var list = listeningList();
     var link = '<a class="btn-link" href="' + SPOTIFY_PROFILE + '" target="_blank" rel="noopener">Open my Spotify profile<span class="sr-only"> (opens in a new tab)</span> ↗</a>';
-    var art = '<div class="music-art"><div style="position:relative"><b>My music</b><small>' + (m.year ? 'Wrapped ' + esc(m.year) : 'On Spotify') + '</small></div></div>';
-    var body = '';
-    if (!tabs.length) {
+    var art = '<div class="music-art"><div style="position:relative"><b>' + (list.length ? 'Now listening' : 'My music') + '</b><small>On Spotify</small></div></div>';
+    if (!list.length) {
       $('#musicBody').innerHTML = art + '<p>Music is one of my hobbies. You can find my profile on Spotify.</p>' + link;
       return;
     }
-    if (!tabs.some(function (t) { return t[0] === musicTab; })) musicTab = tabs[0][0];
-    var bar = '<div class="mtabs" role="tablist" aria-label="Music sections">' + tabs.map(function (t) {
-      return '<button type="button" role="tab" data-mtab="' + t[0] + '" aria-selected="' + (t[0] === musicTab ? 'true' : 'false') + '">' + t[1] + '</button>';
-    }).join('') + '</div>';
-    musicCount = null;
-    if (musicTab === 'overview') {
-      if (m.minutes) body += '<div class="wr-stat w0"><span>Minutes listened' + (m.year ? ' in ' + esc(m.year) : '') + '</span><b id="minNum">0</b></div>';
-      if (obs.length) body += '<div class="wr-stat w2" style="animation-delay:120ms"><span>Currently obsessed with</span>' + obs.map(function (o) { return '<div class="obs">' + esc(o.title) + (o.artist ? '<small>' + esc(o.artist) + '</small>' : '') + '</div>'; }).join('') + '</div>';
-      if (artists.length) body += '<div class="wr-stat w1" style="animation-delay:240ms"><span>Top artist</span><b class="sm">' + esc(artists[0]) + '</b></div>';
-      if (m.minutes) musicCount = +m.minutes;
-    } else if (musicTab === 'artists') {
-      body = '<ol class="wr-list">' + artists.map(function (a, i) { return '<li class="w' + (i % 5) + '" style="--i:' + i + '"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(a) + '</span></li>'; }).join('') + '</ol>';
-    } else if (musicTab === 'songs') {
-      body = '<ol class="wr-list">' + tracks.map(function (t, i) { return '<li class="w' + (i % 5) + '" style="--i:' + i + '"><span class="rk">' + (i + 1) + '</span><span class="nm">' + esc(t.title) + (t.artist ? '<small>' + esc(t.artist) + '</small>' : '') + '</span></li>'; }).join('') + '</ol>';
-    } else if (musicTab === 'genres') {
-      body = '<ul class="wr-gen">' + genres.map(function (g, i) { return '<li class="w' + (i % 5) + '" style="--i:' + i + ';font-size:' + Math.max(1, 1.9 - i * 0.14).toFixed(2) + 'rem">' + esc(g) + '</li>'; }).join('') + '</ul>';
-    } else if (musicTab === 'playlist' && emb) {
-      body = '<iframe class="embed" title="Spotify player" src="' + emb.src + '" height="' + emb.h + '" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>';
-    }
-    $('#musicBody').innerHTML = art + bar + body + link;
-    if (musicCount) countUp($('#minNum'), musicCount);
+    $('#musicBody').innerHTML = art + '<ol class="wr-list">' + list.map(function (t, i) {
+      return '<li class="w' + (i % 5) + '" style="--i:' + i + '"><span class="eqbars" aria-hidden="true"><i></i><i></i><i></i></span><span class="nm">' + esc(t.title) + (t.artist ? '<small>' + esc(t.artist) + '</small>' : '') + '</span></li>';
+    }).join('') + '</ol>' + link;
   }
   $('#musicBody').addEventListener('click', function (e) {
     var b = e.target.closest('[data-mtab]'); if (!b) return;
@@ -858,7 +855,7 @@
     else { bgPausedByUser = true; bgAudio.pause(); }
   });
 
-  function applyContent() { renderPhotos(); renderQuotes(); renderMovies(); renderMusic(); applyBg(); }
+  function applyContent() { renderPhotos(); renderQuotes(); renderMovies(); renderMusic(); applyBg(); if (typeof work !== 'undefined' && work && work.rendered) renderWork(); }
   applyContent();
   fetch('content.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -870,8 +867,9 @@
   var workBody = $('#workBody'), workBack = $('#workBack'), workTabs = $('#workTabs'), workUrl = $('#workUrl');
 
   function cardHTML(it) {
+    var lg = CONTENT.logos && CONTENT.logos[it.id];
     return '<button type="button" class="wcard" data-case="' + it.id + '" style="--c1:' + it.c1 + ';--c2:' + it.c2 + '">' +
-      '<span class="art"><img src="work-' + it.id + '.jpg" alt="" onerror="this.remove()">' +
+      '<span class="art"><img src="work-' + it.id + '.jpg" alt="" onerror="this.remove()">' + (lg ? '<span class="logo"><img src="' + esc(lg) + '" alt=""></span>' : '') +
       '<span class="tag">' + esc(it.company) + ' · ' + esc(it.year) + '</span>' +
       '<span class="big">' + esc(it.org) + '</span><span class="small">' + esc(it.short) + '</span></span>' +
       '<span class="cap2">' + esc(it.blurb) + '</span></button>';
@@ -884,7 +882,7 @@
       workUrl.textContent = 'vaishvik2498-lab.github.io/work/' + it.id;
       var others = ITEMS.filter(function (x) { return x.id !== it.id; }).slice(0, 4);
       workBody.innerHTML =
-        '<article class="detail"><h2>' + esc(it.org) + '</h2><p class="orgline">' + esc(it.role) + '</p>' +
+        '<article class="detail">' + (CONTENT.logos && CONTENT.logos[it.id] ? '<span class="dlogo"><img src="' + esc(CONTENT.logos[it.id]) + '" alt="' + esc(it.company) + ' logo"></span><br>' : '') + '<h2>' + esc(it.org) + '</h2><p class="orgline">' + esc(it.role) + '</p>' +
         '<dl class="meta"><div><dt>Year</dt><dd>' + esc(it.when) + '</dd></div><div><dt>Where</dt><dd>' + esc(it.place) + '</dd></div><div><dt>Focus</dt><dd>' + esc(it.focus) + '</dd></div></dl>' +
         '<h3>Highlights</h3><ul class="hl">' + it.hl.map(function (h) { return '<li>' + h + '</li>'; }).join('') + '</ul>' +
         (it.bullets ? '<h3>Responsibilities</h3><ul class="plain">' + it.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
@@ -1173,6 +1171,22 @@
       im.src = url;
     });
   }
+  function resizeToPng(file, max) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), im = new Image();
+      im.onload = function () {
+        var w = im.naturalWidth || 400, h = im.naturalHeight || 200;
+        var sc = Math.min(1, max / Math.max(w, h));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w * sc)); c.height = Math.max(1, Math.round(h * sc));
+        c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        resolve(c.toDataURL('image/png').split(',')[1]);
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('That logo could not be read. Please use a PNG, JPG or SVG file.')); };
+      im.src = url;
+    });
+  }
   async function uploadImage(file, prefix, max) {
     var b64 = await resizeToJpeg(file, max || 1600);
     var name = 'images/' + prefix + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000) + '.jpg';
@@ -1238,20 +1252,23 @@
       return 'Published ' + names.length + ' photo' + (names.length > 1 ? 's' : '') + '.';
     },
     music: async function (f) {
-      var e = f.elements;
-      var music = {
-        year: e.year.value.trim(),
-        artists: lines(e.artists.value).slice(0, 10),
-        tracks: lines(e.tracks.value).slice(0, 10).map(splitPair),
-        genres: e.genres.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 10),
-        minutes: +e.minutes.value || 0,
-        obsessed: lines(e.obsessed.value).slice(0, 8).map(splitPair),
-        onRepeat: null,
-        playlist: e.playlist.value.trim()
-      };
-      if (music.playlist && !embedInfo(music.playlist)) throw new Error('That does not look like a Spotify playlist, album or track link.');
-      await saveContent(function (c) { c.music = music; }, 'Update music');
-      return 'Music updated.';
+      var list = lines(f.elements.listening.value).slice(0, 8).map(splitPair);
+      await saveContent(function (c) { c.music = { listening: list }; }, 'Update now listening');
+      return list.length ? 'Saved. Visitors will see it in about a minute.' : 'Cleared. The Music window now shows only your Spotify link.';
+    },
+    logos: async function (f) {
+      var added = {};
+      for (var i = 0; i < DATA.exp.length; i++) {
+        var id = DATA.exp[i].id, file = f.elements['logo-' + id].files[0];
+        if (!file) continue;
+        var b64 = await resizeToPng(file, 480);
+        var name = 'images/logo-' + id + '-' + Date.now() + '.png';
+        await putFile(name, b64, 'Add logo ' + id);
+        added[id] = name;
+      }
+      if (!Object.keys(added).length) throw new Error('Choose at least one logo file.');
+      await saveContent(function (c) { c.logos = Object.assign(c.logos || {}, added); }, 'Update company logos');
+      return 'Logos saved. Visitors will see them in about a minute.';
     },
     avatar: async function (f) {
       var file = f.elements.photo.files[0];
@@ -1296,7 +1313,7 @@
         aform('token', '<label class="fld"><span>Token</span><input name="token" type="password" autocomplete="off" spellcheck="false"></label>', 'Connect') +
         '<p class="hint2" style="margin-top:12px">The token stays only in this browser. Do not connect on a shared computer. You can delete the token any time in your GitHub settings.</p>';
     } else {
-      var tabs = [['movie', 'Movie'], ['quote', 'Quote'], ['photos', 'Photos'], ['music', 'Music'], ['bgmusic', 'Background music'], ['avatar', 'Profile photo']];
+      var tabs = [['movie', 'Movie'], ['quote', 'Quote'], ['photos', 'Photos'], ['music', 'Music'], ['bgmusic', 'Background music'], ['logos', 'Logos'], ['avatar', 'Profile photo']];
       html = '<div class="mtabs" role="tablist" aria-label="What to add">' + tabs.map(function (t) {
         return '<button type="button" role="tab" data-atab="' + t[0] + '" aria-selected="' + (t[0] === adminTab ? 'true' : 'false') + '">' + t[1] + '</button>';
       }).join('') + '<button type="button" class="abtn quiet" data-disconnect style="margin-left:auto;padding:5px 15px">Disconnect</button></div>';
@@ -1326,13 +1343,14 @@
         html += aform('photos', '<label class="fld"><span>Photos for the desktop slideshow (you can choose several)</span><input name="photos" type="file" accept="image/*" multiple required></label>', 'Publish photos') + currentList('photos');
       } else if (adminTab === 'music') {
         html += aform('music',
-          '<div class="row2"><label class="fld"><span>Year (for example 2026)</span><input name="year" value="' + musicVal(mu.year) + '"></label>' +
-          '<label class="fld"><span>Minutes listened, optional</span><input name="minutes" type="number" min="0" value="' + musicVal(mu.minutes || '') + '"></label></div>' +
-          '<label class="fld"><span>Top artists, one per line (up to 10)</span><textarea name="artists">' + musicVal((mu.artists || []).join('\n')) + '</textarea></label>' +
-          '<label class="fld"><span>Top songs, one per line as “Song – Artist” (up to 10)</span><textarea name="tracks">' + musicVal((mu.tracks || []).map(function (t) { return t.title + (t.artist ? ' – ' + t.artist : ''); }).join('\n')) + '</textarea></label>' +
-          '<label class="fld"><span>Top genres, separated by commas</span><input name="genres" value="' + musicVal((mu.genres || []).join(', ')) + '"></label>' +
-          '<label class="fld"><span>Music I’m obsessed with right now, one per line as “Song – Artist” (or just an artist)</span><textarea name="obsessed">' + musicVal(((mu.obsessed && mu.obsessed.length) ? mu.obsessed : (mu.onRepeat ? [mu.onRepeat] : [])).map(function (t) { return t.title + (t.artist ? ' – ' + t.artist : ''); }).join('\n')) + '</textarea></label>' +
-          '<label class="fld"><span>Spotify playlist, album or track link, optional (adds a player)</span><input name="playlist" value="' + musicVal(mu.playlist) + '"></label>', 'Save music');
+          '<label class="fld"><span>What I’m listening to right now, one per line as “Song – Artist”</span><textarea name="listening">' + musicVal(((mu.listening && mu.listening.length) ? mu.listening : ((mu.obsessed && mu.obsessed.length) ? mu.obsessed : (mu.onRepeat ? [mu.onRepeat] : []))).map(function (t) { return t.title + (t.artist ? ' – ' + t.artist : ''); }).join('\n')) + '</textarea></label>', 'Save');
+      } else if (adminTab === 'logos') {
+        var lg = CONTENT.logos || {};
+        html += '<p>Add each company’s logo as a PNG, JPG or SVG. A logo with a transparent or white background looks best. Logos show on the Work cards and detail pages.</p>' +
+          '<form data-form="logos">' + DATA.exp.map(function (it) {
+            return '<div class="logorow"><span class="pv">' + (lg[it.id] ? '<img src="' + esc(lg[it.id]) + '" alt="">' : '') + '</span><div class="nmx"><b>' + esc(it.org) + '</b><input type="file" name="logo-' + it.id + '" accept="image/*" aria-label="Logo for ' + esc(it.org) + '"></div>' +
+              (lg[it.id] ? '<button type="button" class="abtn quiet" style="padding:4px 12px" data-rmlogo="' + it.id + '">Remove</button>' : '') + '</div>';
+          }).join('') + '<button type="submit" class="abtn" style="margin-top:12px">Save logos</button></form>';
       } else {
         html += aform('avatar', '<label class="fld"><span>New profile photo (shown in the widget and windows)</span><input name="photo" type="file" accept="image/*" required></label>', 'Update photo');
       }
@@ -1356,6 +1374,15 @@
   adminBody.addEventListener('click', function (e) {
     var t = e.target.closest('[data-atab]');
     if (t) { adminTab = t.getAttribute('data-atab'); renderAdmin(); return; }
+    var rl = e.target.closest('[data-rmlogo]');
+    if (rl && !adminBusy) {
+      var lid = rl.getAttribute('data-rmlogo');
+      adminBusy = true; say('', 'Working…');
+      saveContent(function (c) { if (c.logos) delete c.logos[lid]; }, 'Remove logo ' + lid).then(function () {
+        adminBusy = false; adminMsg = { type: 'ok', text: 'Logo removed.' }; renderAdmin();
+      }).catch(function (err) { adminBusy = false; say('err', err.message); });
+      return;
+    }
     if (e.target.closest('[data-removebg]') && !adminBusy) {
       adminBusy = true; say('', 'Working…');
       saveContent(function (c) { c.bgmusic = null; }, 'Remove background music').then(function () {

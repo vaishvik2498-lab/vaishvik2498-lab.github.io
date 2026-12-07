@@ -1,6 +1,11 @@
 {
   "photos": [],
-  "cafes": [],
+  "quotes": [
+    {
+      "text": "I entered a trance merrier than romance",
+      "author": ""
+    }
+  ],
   "movies": [
     {
       "title": "Ramayana",
@@ -10,5 +15,7 @@
       "image": "images/movie-1796616513147-443.jpg"
     }
   ],
-  "music": {}
+  "music": {},
+  "bgmusic": null,
+  "cafes": []
 }

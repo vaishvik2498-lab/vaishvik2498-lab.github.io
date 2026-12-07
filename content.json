@@ -20,5 +20,12 @@
     "file": "audio/bg-1796622002584.mp3",
     "autostart": true
   },
+  "logos": {},
+  "reels": [
+    {
+      "type": "reel",
+      "code": "DEW5FO2gNUv"
+    }
+  ],
   "cafes": []
 }

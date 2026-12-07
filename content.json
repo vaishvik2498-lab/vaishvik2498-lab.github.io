@@ -16,6 +16,9 @@
     }
   ],
   "music": {},
-  "bgmusic": null,
+  "bgmusic": {
+    "file": "audio/bg-1796622002584.mp3",
+    "autostart": true
+  },
   "cafes": []
 }

@@ -15,7 +15,14 @@
       "image": "images/movie-1796616513147-443.jpg"
     }
   ],
-  "music": {},
+  "music": {
+    "listening": [
+      {
+        "title": "Chalo Door Kahin by Samar Jafri",
+        "artist": ""
+      }
+    ]
+  },
   "bgmusic": {
     "file": "audio/bg-1796622002584.mp3",
     "autostart": true

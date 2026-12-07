@@ -199,7 +199,7 @@
   #win-music { width: min(640px, calc(100vw - 40px)); height: min(560px, calc(100vh - 172px)); }
   #win-admin { width: min(720px, calc(100vw - 40px)); height: min(600px, calc(100vh - 172px)); }
   #win-movies { width: min(780px, calc(100vw - 40px)); height: min(520px, calc(100vh - 172px)); }
-  #win-cafes { width: min(780px, calc(100vw - 40px)); height: min(540px, calc(100vh - 172px)); }
+  #win-quotes { width: min(560px, calc(100vw - 40px)); height: min(540px, calc(100vh - 172px)); }
   .win.max { left: 0 !important; top: var(--bar-h) !important; width: 100vw !important; height: calc(100vh - var(--bar-h)) !important; border-radius: 0; }
 
   .titlebar { flex: none; display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 14px; cursor: grab; user-select: none; touch-action: none; }
@@ -302,7 +302,7 @@
   .pgrid img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s; }
   .pgrid a:hover img { transform: scale(1.06); }
 
-  /* Music, movies, cafes */
+  /* Music, movies */
   .music { padding: 22px 24px 28px; }
   .music-art {
     position: relative; display: grid; place-items: end start; aspect-ratio: 16 / 7; border-radius: 16px; overflow: hidden; margin-bottom: 18px;
@@ -315,12 +315,6 @@
   .btn-link:hover { filter: brightness(1.1); }
   .post h2 { margin: 0 0 2px; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; }
   .post time { display: block; margin-bottom: 14px; color: var(--muted); font-size: 0.9rem; }
-  .cgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; padding: 8px 18px 24px; }
-  .cafe { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 18px rgba(0,0,0,0.16); }
-  .cafe img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s cubic-bezier(0.2,0.8,0.2,1); }
-  .cafe:hover img { transform: scale(1.07); }
-  .cafe span { position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 12px 9px; color: #fff; font-size: 0.85rem; background: linear-gradient(to top, rgba(0,0,0,0.65), transparent); }
-  .cafe b { display: block; font-size: 0.98rem; line-height: 1.2; }
   a.copy { text-decoration: none; display: inline-block; }
 
   /* Music (wrapped style) */
@@ -353,7 +347,6 @@
   @keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: none; } }
   .post .stars { color: #d98a1d; letter-spacing: 2px; margin-left: 8px; }
   .post .poster { display: block; width: 100%; max-height: 260px; object-fit: cover; border-radius: 14px; margin: 0 0 14px; }
-  .cafe span i { display: block; font-style: normal; opacity: 0.9; font-size: 0.8rem; }
 
   /* Admin */
   .admin { padding: 6px 22px 30px; }
@@ -383,6 +376,29 @@
   .alist button { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 3px 12px; color: #c8362b; }
   .hint2 { color: var(--muted); font-size: 0.88rem; }
 
+  /* Quotes */
+  .qlist { padding: 6px 20px 26px; }
+  .quote { margin: 0 0 14px; padding: 20px 24px 22px; border-radius: 18px; color: #fff; animation: slidein 0.6s both cubic-bezier(0.2, 0.8, 0.2, 1); animation-delay: calc(var(--i) * 80ms); }
+  .quote blockquote { margin: 0; font-family: var(--serif); font-size: 1.55rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .quote blockquote::before { content: "\201C"; display: block; font-size: 3.4rem; line-height: 0.7; opacity: 0.7; }
+  .quote figcaption { margin-top: 10px; font-size: 0.92rem; opacity: 0.95; }
+  .quote figcaption::before { content: "\2014\00a0"; }
+  .obs { margin-top: 10px; font-family: var(--serif); font-size: 1.55rem; line-height: 1.2; overflow-wrap: anywhere; }
+  .obs small { display: block; margin-top: 2px; font-family: var(--ui); font-size: 0.9rem; opacity: 0.95; }
+  /* Menu bar music button */
+  .mb-right { display: flex; align-items: center; gap: 12px; }
+  .mb-btn { display: grid; place-items: center; width: 30px; height: 26px; padding: 0; background: none; border: 0; border-radius: 6px; color: #fff; }
+  .mb-btn:hover { background: rgba(255, 255, 255, 0.16); }
+  .mb-btn[aria-pressed="true"] { background: rgba(255, 255, 255, 0.24); }
+  .eq { width: 16px; height: 14px; fill: currentColor; }
+  .eq rect { transform-box: fill-box; transform-origin: bottom; }
+  .mb-btn[aria-pressed="true"] .eq rect { animation: eq 0.7s ease-in-out infinite alternate; }
+  .mb-btn[aria-pressed="true"] .eq rect:nth-child(2) { animation-delay: -0.25s; }
+  .mb-btn[aria-pressed="true"] .eq rect:nth-child(3) { animation-delay: -0.5s; }
+  @keyframes eq { from { transform: scaleY(0.25); } to { transform: scaleY(1); } }
+  .check { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 12px; }
+  .check input { margin-top: 4px; }
+
   .print-resume { display: none; }
 
   /* Narrow screens */
@@ -408,7 +424,7 @@
     .l.max { display: none; }
     .urlpill { display: none; }
     .scroll, .main, .chat { padding-bottom: 110px; }
-    .scroll .grid, .scroll .pgrid, .scroll .cgrid { padding-bottom: 110px; }
+    .scroll .grid, .scroll .pgrid { padding-bottom: 110px; }
     .titlebar { cursor: default; }
     .grid { grid-template-columns: 1fr; }
     .row2 { grid-template-columns: 1fr; }
@@ -418,7 +434,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .wr-list li, .wr-gen li, .wr-stat { animation: none !important; }
+    .wr-list li, .wr-gen li, .wr-stat, .quote, .mb-btn .eq rect { animation: none !important; }
     .blob, .hero svg, .dock-item.bounce, .profile, .photos, .dock { animation: none !important; }
     .hero svg { clip-path: none; }
     .win, .art, .dock-item, .row, .slides img { transition: none !important; }
@@ -451,7 +467,10 @@
     <button type="button" data-open="about">About</button>
     <button type="button" data-open="contact">Contact</button>
   </div>
-  <span id="clock" aria-hidden="true"></span>
+  <span class="mb-right">
+    <button type="button" class="mb-btn" id="bgBtn" aria-pressed="false" aria-label="Play background music" hidden><svg class="eq" viewBox="0 0 16 14" aria-hidden="true"><rect x="1" y="2" width="3.4" height="12" rx="1.2"/><rect x="6.3" y="0" width="3.4" height="14" rx="1.2"/><rect x="11.6" y="4" width="3.4" height="10" rx="1.2"/></svg></button>
+    <span id="clock" aria-hidden="true"></span>
+  </span>
 </header>
 
 <main class="desktop">
@@ -503,8 +522,8 @@
   <button type="button" class="dock-item" id="dockMovies" data-open="movies" data-label="Movies" aria-label="Movies" hidden>
     <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gmv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a4150"/><stop offset="1" stop-color="#12151c"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gmv)"/><rect x="12" y="23" width="32" height="21" rx="3" fill="none" stroke="#fff" stroke-width="2.5"/><rect x="12" y="14" width="32" height="8" rx="2" fill="#fff"/><path d="M20 14l-3 8M28 14l-3 8M36 14l-3 8" stroke="#12151c" stroke-width="3"/><path d="M25 28v11l9-5.5z" fill="#fff"/></svg>
   </button>
-  <button type="button" class="dock-item" id="dockCafes" data-open="cafes" data-label="Cafes" aria-label="Cafes" hidden>
-    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gcf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9965a"/><stop offset="1" stop-color="#8a5126"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gcf)"/><path d="M15 25h23v9a9 9 0 0 1-9 9h-5a9 9 0 0 1-9-9z" fill="#fff"/><path d="M38 28h2.5a4 4 0 0 1 0 8H37" fill="none" stroke="#fff" stroke-width="3"/><path d="M22 20c-2-2 2-3 0-6M28 20c-2-2 2-3 0-6M34 20c-2-2 2-3 0-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.85"/><rect x="13" y="45" width="28" height="2.6" rx="1.3" fill="#fff"/></svg>
+  <button type="button" class="dock-item" id="dockQuotes" data-open="quotes" data-label="Quotes" aria-label="Quotes" hidden>
+    <svg viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="gq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b38cf0"/><stop offset="1" stop-color="#6c3fc0"/></linearGradient></defs><rect width="56" height="56" rx="13" fill="url(#gq)"/><path d="M12 36c0-9 4-15 12-17l1.5 3.2c-4.2 1.7-6.2 4.2-6.4 7.6H25V43H12z" fill="#fff"/><path d="M31 36c0-9 4-15 12-17l1.5 3.2c-4.2 1.7-6.2 4.2-6.4 7.6H44V43H31z" fill="#fff"/></svg>
   </button>
   <button type="button" class="dock-item" id="printBtn" data-label="Save resume as PDF" aria-label="Save resume as PDF">
     <svg viewBox="0 0 56 56" aria-hidden="true"><rect width="56" height="56" rx="13" fill="#f1f4f6"/><path d="M16 10h17l8 8v28H16z" fill="#fff" stroke="#8b979c" stroke-width="2" stroke-linejoin="round"/><path d="M33 10v8h8" fill="none" stroke="#8b979c" stroke-width="2"/><rect x="19" y="31" width="18" height="9" rx="2" fill="#e5483d"/><text x="28" y="38" font-size="6.5" font-weight="700" fill="#fff" text-anchor="middle" font-family="Arial, sans-serif">PDF</text></svg>
@@ -570,9 +589,9 @@
     </div></div>
   </section>
 
-  <section class="win" id="win-cafes" role="dialog" aria-label="Cafes" tabindex="-1" inert>
-    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Cafes window"></button><button type="button" class="l min" aria-label="Minimise Cafes window"></button><button type="button" class="l max" aria-label="Enlarge Cafes window"></button></div><span class="wtitle">Cafe hopping</span></div>
-    <div class="win-body"><div class="scroll"><div class="cgrid" id="cgrid"></div></div></div>
+  <section class="win" id="win-quotes" role="dialog" aria-label="Quotes" tabindex="-1" inert>
+    <div class="titlebar"><div class="lights"><button type="button" class="l close" aria-label="Close Quotes window"></button><button type="button" class="l min" aria-label="Minimise Quotes window"></button><button type="button" class="l max" aria-label="Enlarge Quotes window"></button></div><span class="wtitle">Quotes</span></div>
+    <div class="win-body"><div class="scroll"><div class="qlist" id="quoteList"></div></div></div>
   </section>
 
   <section class="win" id="win-admin" role="dialog" aria-label="Edit site" tabindex="-1" inert>
@@ -700,7 +719,7 @@
   probe('avatar.jpg', function () { avatarSrc = 'avatar.jpg'; paintAvatars(); });
 
   /* ---------- Site content (content.json in the repo) ---------- */
-  function emptyContent() { return { photos: [], cafes: [], movies: [], music: {} }; }
+  function emptyContent() { return { photos: [], quotes: [], movies: [], music: {}, bgmusic: null }; }
   var CONTENT = emptyContent();
   var slideTimer = null;
   var movieState = 0, musicTab = '', musicCount = null;
@@ -724,12 +743,11 @@
     }
   }
 
-  function renderCafes() {
-    var list = CONTENT.cafes || [];
-    $('#dockCafes').hidden = !list.length;
-    $('#cgrid').innerHTML = list.map(function (c, i) {
-      var cap = c.name ? '<span><b>' + esc(c.name) + '</b>' + esc(c.place || '') + (c.note ? '<i>' + esc(c.note) + '</i>' : '') + '</span>' : '';
-      return '<a class="cafe" href="' + esc(c.file) + '" target="_blank" rel="noopener"><img src="' + esc(c.file) + '" alt="' + esc(c.name || 'Cafe photo ' + (i + 1)) + '" loading="lazy">' + cap + '</a>';
+  function renderQuotes() {
+    var list = CONTENT.quotes || [];
+    $('#dockQuotes').hidden = !list.length;
+    $('#quoteList').innerHTML = list.map(function (q, i) {
+      return '<figure class="quote w' + (i % 5) + '" style="--i:' + i + '"><blockquote>' + esc(q.text).replace(/\n/g, '<br>') + '</blockquote>' + (q.author ? '<figcaption>' + esc(q.author) + '</figcaption>' : '') + '</figure>';
     }).join('');
   }
 
@@ -770,7 +788,8 @@
   function renderMusic() {
     var m = CONTENT.music || {}, tabs = [];
     var artists = m.artists || [], tracks = m.tracks || [], genres = m.genres || [], emb = embedInfo(m.playlist);
-    if (m.minutes || (m.onRepeat && m.onRepeat.title)) tabs.push(['overview', 'Overview']);
+    var obs = (m.obsessed && m.obsessed.length) ? m.obsessed : ((m.onRepeat && m.onRepeat.title) ? [m.onRepeat] : []);
+    if (m.minutes || obs.length) tabs.push(['overview', 'Overview']);
     if (artists.length) tabs.push(['artists', 'Top artists']);
     if (tracks.length) tabs.push(['songs', 'Top songs']);
     if (genres.length) tabs.push(['genres', 'Genres']);
@@ -789,7 +808,7 @@
     musicCount = null;
     if (musicTab === 'overview') {
       if (m.minutes) body += '<div class="wr-stat w0"><span>Minutes listened' + (m.year ? ' in ' + esc(m.year) : '') + '</span><b id="minNum">0</b></div>';
-      if (m.onRepeat && m.onRepeat.title) body += '<div class="wr-stat w2" style="animation-delay:120ms"><span>On repeat</span><b class="sm">' + esc(m.onRepeat.title) + '</b>' + (m.onRepeat.artist ? '<span>' + esc(m.onRepeat.artist) + '</span>' : '') + '</div>';
+      if (obs.length) body += '<div class="wr-stat w2" style="animation-delay:120ms"><span>Currently obsessed with</span>' + obs.map(function (o) { return '<div class="obs">' + esc(o.title) + (o.artist ? '<small>' + esc(o.artist) + '</small>' : '') + '</div>'; }).join('') + '</div>';
       if (artists.length) body += '<div class="wr-stat w1" style="animation-delay:240ms"><span>Top artist</span><b class="sm">' + esc(artists[0]) + '</b></div>';
       if (m.minutes) musicCount = +m.minutes;
     } else if (musicTab === 'artists') {
@@ -809,7 +828,37 @@
     musicTab = b.getAttribute('data-mtab'); renderMusic();
   });
 
-  function applyContent() { renderPhotos(); renderCafes(); renderMovies(); renderMusic(); }
+  /* ---------- Background music (starts only when a visitor chooses) ---------- */
+  var bgAudio = null, bgPausedByUser = false, bgArmed = false, bgBtn = $('#bgBtn');
+  function bgState(on) {
+    bgBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    bgBtn.setAttribute('aria-label', on ? 'Pause background music' : 'Play background music');
+  }
+  function bgFirstTouch(e) {
+    if (e.target.closest && e.target.closest('#bgBtn')) return;
+    document.removeEventListener('pointerdown', bgFirstTouch);
+    bgArmed = false;
+    if (!bgPausedByUser && bgAudio && bgAudio.paused) bgAudio.play().catch(function () {});
+  }
+  function applyBg() {
+    var b = CONTENT.bgmusic;
+    if (bgAudio) { bgAudio.pause(); bgAudio = null; }
+    bgState(false);
+    bgBtn.hidden = !(b && b.file);
+    if (bgBtn.hidden) return;
+    bgAudio = new Audio(b.file);
+    bgAudio.loop = true; bgAudio.volume = 0.5; bgAudio.preload = 'none';
+    bgAudio.addEventListener('play', function () { bgState(true); });
+    bgAudio.addEventListener('pause', function () { bgState(false); });
+    if (b.autostart && !bgArmed) { bgArmed = true; document.addEventListener('pointerdown', bgFirstTouch); }
+  }
+  bgBtn.addEventListener('click', function () {
+    if (!bgAudio) return;
+    if (bgAudio.paused) { bgPausedByUser = false; bgAudio.play().catch(function () {}); }
+    else { bgPausedByUser = true; bgAudio.pause(); }
+  });
+
+  function applyContent() { renderPhotos(); renderQuotes(); renderMovies(); renderMusic(); applyBg(); }
   applyContent();
   fetch('content.json?t=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { return r.ok ? r.json() : null; })
@@ -1155,16 +1204,30 @@
       await saveContent(function (c) { c.movies.unshift(post); }, 'Add movie post: ' + title);
       return 'Published “' + title + '”. Visitors will see it in about a minute.';
     },
-    cafe: async function (f) {
-      var name = f.elements.name.value.trim(), files = Array.prototype.slice.call(f.elements.photos.files);
-      if (!name || !files.length) throw new Error('Add the cafe name and at least one photo.');
-      var entries = [];
-      for (var i = 0; i < files.length; i++) {
-        var file = await uploadImage(files[i], 'cafe', 1600);
-        entries.push({ file: file, name: name, place: f.elements.place.value.trim(), note: f.elements.note.value.trim() });
+    quote: async function (f) {
+      var text = f.elements.text.value.trim();
+      if (!text) throw new Error('Write the quote first.');
+      var q = { text: text, author: f.elements.author.value.trim() };
+      await saveContent(function (c) { c.quotes.unshift(q); }, 'Add quote');
+      return 'Quote published. Visitors will see it in about a minute.';
+    },
+    bgmusic: async function (f) {
+      var file = f.elements.song.files[0], auto = f.elements.autostart.checked, cur = CONTENT.bgmusic;
+      if (!file && !(cur && cur.file)) throw new Error('Choose an MP3 file first.');
+      var path = cur && cur.file;
+      if (file) {
+        if (file.size > 8 * 1024 * 1024) throw new Error('That file is over 8 MB. Use a shorter or smaller MP3.');
+        var b64 = await new Promise(function (resolve, reject) {
+          var rd = new FileReader();
+          rd.onload = function () { resolve(String(rd.result).split(',')[1]); };
+          rd.onerror = function () { reject(new Error('That file could not be read.')); };
+          rd.readAsDataURL(file);
+        });
+        path = 'audio/bg-' + Date.now() + '.mp3';
+        await putFile(path, b64, 'Add background music');
       }
-      await saveContent(function (c) { c.cafes = entries.concat(c.cafes); }, 'Add cafe: ' + name);
-      return 'Published ' + entries.length + ' photo' + (entries.length > 1 ? 's' : '') + ' of ' + name + '.';
+      await saveContent(function (c) { c.bgmusic = { file: path, autostart: auto }; }, 'Update background music');
+      return 'Background music saved. Visitors will see the ♪ button in about a minute.';
     },
     photos: async function (f) {
       var files = Array.prototype.slice.call(f.elements.photos.files);
@@ -1182,7 +1245,8 @@
         tracks: lines(e.tracks.value).slice(0, 10).map(splitPair),
         genres: e.genres.value.split(',').map(function (x) { return x.trim(); }).filter(Boolean).slice(0, 10),
         minutes: +e.minutes.value || 0,
-        onRepeat: e.onRepeat.value.trim() ? splitPair(e.onRepeat.value.trim()) : null,
+        obsessed: lines(e.obsessed.value).slice(0, 8).map(splitPair),
+        onRepeat: null,
         playlist: e.playlist.value.trim()
       };
       if (music.playlist && !embedInfo(music.playlist)) throw new Error('That does not look like a Spotify playlist, album or track link.');
@@ -1213,7 +1277,7 @@
     return '<h3 style="margin-top:22px">Already on the site</h3><ul class="alist">' + list.map(function (it, i) {
       var label, sub = '', img = '';
       if (kind === 'movies') { label = it.title; sub = it.date || ''; }
-      else if (kind === 'cafes') { label = it.name; sub = it.place || ''; img = it.file; }
+      else if (kind === 'quotes') { label = it.text.length > 70 ? it.text.slice(0, 70) + '…' : it.text; sub = it.author || ''; }
       else { label = 'Photo ' + (i + 1); img = it; }
       return '<li>' + (img ? '<img src="' + esc(img) + '" alt="">' : '') + '<span class="t">' + esc(label) + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span><button type="button" data-del="' + kind + ':' + i + '" aria-label="Delete ' + esc(label) + '">Delete</button></li>';
     }).join('') + '</ul>';
@@ -1224,7 +1288,7 @@
     var html = '';
     if (!token) {
       html = '<h3>Connect to GitHub</h3>' +
-        '<p>This lets you add movie posts, cafe photos and music from this page. It saves straight to your GitHub repository, and visitors see changes about a minute later.</p>' +
+        '<p>This lets you add movie posts, quotes and music from this page. It saves straight to your GitHub repository, and visitors see changes about a minute later.</p>' +
         '<ol><li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub’s new token page<span class="sr-only"> (opens in a new tab)</span></a> and name the token, for example “site editor”.</li>' +
         '<li>Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>' + esc(GH.repo) + '</b>.</li>' +
         '<li>Under <b>Permissions → Repository permissions</b>, set <b>Contents</b> to <b>Read and write</b>.</li>' +
@@ -1232,7 +1296,7 @@
         aform('token', '<label class="fld"><span>Token</span><input name="token" type="password" autocomplete="off" spellcheck="false"></label>', 'Connect') +
         '<p class="hint2" style="margin-top:12px">The token stays only in this browser. Do not connect on a shared computer. You can delete the token any time in your GitHub settings.</p>';
     } else {
-      var tabs = [['movie', 'Movie'], ['cafe', 'Cafe'], ['photos', 'Photos'], ['music', 'Music'], ['avatar', 'Profile photo']];
+      var tabs = [['movie', 'Movie'], ['quote', 'Quote'], ['photos', 'Photos'], ['music', 'Music'], ['bgmusic', 'Background music'], ['avatar', 'Profile photo']];
       html = '<div class="mtabs" role="tablist" aria-label="What to add">' + tabs.map(function (t) {
         return '<button type="button" role="tab" data-atab="' + t[0] + '" aria-selected="' + (t[0] === adminTab ? 'true' : 'false') + '">' + t[1] + '</button>';
       }).join('') + '<button type="button" class="abtn quiet" data-disconnect style="margin-left:auto;padding:5px 15px">Disconnect</button></div>';
@@ -1245,11 +1309,19 @@
           '<label class="fld"><span>Rating</span><select name="rating"><option value="0">No rating</option><option value="1">1 out of 5</option><option value="2">2 out of 5</option><option value="3">3 out of 5</option><option value="4">4 out of 5</option><option value="5">5 out of 5</option></select></label></div>' +
           '<label class="fld"><span>Your review (leave a blank line between paragraphs)</span><textarea name="review" required></textarea></label>' +
           '<label class="fld"><span>Photo, optional (your own, such as a ticket stub)</span><input name="image" type="file" accept="image/*"></label>', 'Publish post') + currentList('movies');
-      } else if (adminTab === 'cafe') {
-        html += aform('cafe',
-          '<div class="row2"><label class="fld"><span>Cafe name</span><input name="name" required></label><label class="fld"><span>Area or city</span><input name="place"></label></div>' +
-          '<label class="fld"><span>One line about it, optional (what to order)</span><input name="note"></label>' +
-          '<label class="fld"><span>Photos (you can choose several)</span><input name="photos" type="file" accept="image/*" multiple required></label>', 'Publish photos') + currentList('cafes');
+      } else if (adminTab === 'quote') {
+        html += aform('quote',
+          '<label class="fld"><span>Quote</span><textarea name="text" required></textarea></label>' +
+          '<label class="fld"><span>Who said it, optional</span><input name="author"></label>', 'Publish quote') + currentList('quotes');
+      } else if (adminTab === 'bgmusic') {
+        var bm = CONTENT.bgmusic;
+        html += aform('bgmusic',
+          '<p>Adds a ♪ button to the menu bar. The music starts only when a visitor presses it, because browsers block sound that starts by itself. Use an MP3 under 8 MB.</p>' +
+          '<p class="hint2">Only use music you have the right to share, such as your own recordings or tracks whose license allows it. Popular songs are copyrighted and can get your site taken down. To share songs you love, use the Spotify player in the Music window instead.</p>' +
+          (bm && bm.file ? '<p><b>Current file:</b> ' + esc(bm.file) + '</p>' : '') +
+          '<label class="fld"><span>' + (bm && bm.file ? 'Replace the MP3, optional' : 'MP3 file') + '</span><input name="song" type="file" accept="audio/mpeg,.mp3"></label>' +
+          '<label class="check"><input type="checkbox" name="autostart"' + (bm && bm.autostart ? ' checked' : '') + '><span>Also start the music on a visitor’s first click or tap anywhere on the page</span></label>', 'Save background music') +
+          (bm && bm.file ? '<p style="margin-top:14px"><button type="button" class="abtn quiet" data-removebg>Remove background music</button></p>' : '');
       } else if (adminTab === 'photos') {
         html += aform('photos', '<label class="fld"><span>Photos for the desktop slideshow (you can choose several)</span><input name="photos" type="file" accept="image/*" multiple required></label>', 'Publish photos') + currentList('photos');
       } else if (adminTab === 'music') {
@@ -1259,7 +1331,7 @@
           '<label class="fld"><span>Top artists, one per line (up to 10)</span><textarea name="artists">' + musicVal((mu.artists || []).join('\n')) + '</textarea></label>' +
           '<label class="fld"><span>Top songs, one per line as “Song – Artist” (up to 10)</span><textarea name="tracks">' + musicVal((mu.tracks || []).map(function (t) { return t.title + (t.artist ? ' – ' + t.artist : ''); }).join('\n')) + '</textarea></label>' +
           '<label class="fld"><span>Top genres, separated by commas</span><input name="genres" value="' + musicVal((mu.genres || []).join(', ')) + '"></label>' +
-          '<label class="fld"><span>On repeat right now, as “Song – Artist”, optional</span><input name="onRepeat" value="' + musicVal(mu.onRepeat ? mu.onRepeat.title + (mu.onRepeat.artist ? ' – ' + mu.onRepeat.artist : '') : '') + '"></label>' +
+          '<label class="fld"><span>Music I’m obsessed with right now, one per line as “Song – Artist” (or just an artist)</span><textarea name="obsessed">' + musicVal(((mu.obsessed && mu.obsessed.length) ? mu.obsessed : (mu.onRepeat ? [mu.onRepeat] : [])).map(function (t) { return t.title + (t.artist ? ' – ' + t.artist : ''); }).join('\n')) + '</textarea></label>' +
           '<label class="fld"><span>Spotify playlist, album or track link, optional (adds a player)</span><input name="playlist" value="' + musicVal(mu.playlist) + '"></label>', 'Save music');
       } else {
         html += aform('avatar', '<label class="fld"><span>New profile photo (shown in the widget and windows)</span><input name="photo" type="file" accept="image/*" required></label>', 'Update photo');
@@ -1284,6 +1356,13 @@
   adminBody.addEventListener('click', function (e) {
     var t = e.target.closest('[data-atab]');
     if (t) { adminTab = t.getAttribute('data-atab'); renderAdmin(); return; }
+    if (e.target.closest('[data-removebg]') && !adminBusy) {
+      adminBusy = true; say('', 'Working…');
+      saveContent(function (c) { c.bgmusic = null; }, 'Remove background music').then(function () {
+        adminBusy = false; adminMsg = { type: 'ok', text: 'Background music removed.' }; renderAdmin();
+      }).catch(function (err) { adminBusy = false; say('err', err.message); });
+      return;
+    }
     if (e.target.closest('[data-disconnect]')) {
       try { localStorage.removeItem('vv_gh_token'); } catch (err) {}
       token = ''; renderAdmin(); return;

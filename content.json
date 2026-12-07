@@ -1,0 +1,14 @@
+{
+  "photos": [],
+  "cafes": [],
+  "movies": [
+    {
+      "title": "Ramayana",
+      "date": "November 2026",
+      "rating": 4,
+      "text": "Watched *Ramayana* recently, and absolutely loved the experience! The cinematography is stunning, and every actor has nailed their role, especially Yash and Ranbir, who truly stand out. The visuals are grand and immersive. However, the CGI for Kumbhakarna could use some improvement, and the music needs an upgrade to match the film's scale and emotion. Overall, a fantastic experience with huge potential!",
+      "image": "images/movie-1796616513147-443.jpg"
+    }
+  ],
+  "music": {}
+}
